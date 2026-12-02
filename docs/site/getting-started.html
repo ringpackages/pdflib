@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · PDFLib</title>
+<meta name="description" content="Install the package, create the first PDF and learn the coordinate system.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">P</span>PDFLib<small>PDF generation for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="examples.html">Examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-document.html">Document, pages and text</a>
+<a href="api-drawing.html">Drawing, tables, images and output</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package, create the first PDF and learn the coordinate system.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install pdflib from ringpackages</code></pre></div>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+pdf = <span class="k">new</span> <span class="t">PDFWriter</span>()
+pdf.<span class="f">setTitle</span>(<span class="s">"My First PDF"</span>)
+pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+pdf.<span class="f">drawText</span>(<span class="s">"Hello, World!"</span>, <span class="n">72</span>, <span class="n">700</span>)
+pdf.<span class="f">save</span>(<span class="s">"hello.pdf"</span>)</code></pre></div>
+<h2 id="quick-function">Quick function<a class="anchor" href="#quick-function">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+quickPDF(<span class="s">"output.pdf"</span>, <span class="s">"My Document"</span>, [
+    [:title = <span class="s">"Page 1"</span>, :body = <span class="s">"Content for page 1..."</span>],
+    [:title = <span class="s">"Page 2"</span>, :body = <span class="s">"Content for page 2..."</span>]
+])</code></pre></div>
+<h2 id="coordinate-system">Coordinate System<a class="anchor" href="#coordinate-system">#</a></h2>
+<p>PDF uses a bottom-left origin:</p>
+<ul><li>(0, 0) is the <strong>bottom-left</strong> corner of the page</li><li>X increases to the <strong>right</strong></li><li>Y increases <strong>upward</strong></li><li>1 point = 1/72 inch</li></ul>
+<p>For A4 paper (595 × 842 pt), the top of the page is y ≈ 842. For typical document layout, start drawing at y = 750 and decrease y for each new line.</p>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="examples.html"><small>Next</small>Examples</a></div>
+<footer class="site">PDFLib - PDF generation for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,2063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · PDFLib</title>
+<meta name="description" content="The sample programs of the package.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">P</span>PDFLib<small>PDF generation for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Examples</a>
+<a href="samples.html" class="cur">Samples</a>
+<h4>API reference</h4>
+<a href="api-document.html">Document, pages and text</a>
+<a href="api-drawing.html">Drawing, tables, images and output</a>
+</nav>
+<main>
+<article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingPDFLib</code>. Each sample writes a <code>.pdf</code> file with the name of the sample to the current folder. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#helloring"><code>hello.ring</code></a></td><td>The first PDF: a title and a line of text</td><td><a href="https://github.com/ringpackages/pdflib/blob/main/samples/UsingPDFLib/hello.ring">GitHub</a></td></tr><tr><td><a href="#quickring"><code>quick.ring</code></a></td><td>A document from a list of pages using quickPDF()</td><td><a href="https://github.com/ringpackages/pdflib/blob/main/samples/UsingPDFLib/quick.ring">GitHub</a></td></tr><tr><td><a href="#invoicering"><code>invoice.ring</code></a></td><td>An invoice with a table</td><td><a href="https://github.com/ringpackages/pdflib/blob/main/samples/UsingPDFLib/invoice.ring">GitHub</a></td></tr><tr><td><a href="#certificatering"><code>certificate.ring</code></a></td><td>A certificate</td><td><a href="https://github.com/ringpackages/pdflib/blob/main/samples/UsingPDFLib/certificate.ring">GitHub</a></td></tr><tr><td><a href="#galleryring"><code>gallery.ring</code></a></td><td>A gallery of images and shapes</td><td><a href="https://github.com/ringpackages/pdflib/blob/main/samples/UsingPDFLib/gallery.ring">GitHub</a></td></tr><tr><td><a href="#demogeneralring"><code>demo_general.ring</code></a></td><td>A demo of the features of the library</td><td><a href="https://github.com/ringpackages/pdflib/blob/main/samples/UsingPDFLib/demo_general.ring">GitHub</a></td></tr><tr><td><a href="#demoarabicring"><code>demo_arabic.ring</code></a></td><td>Arabic text: shaping, right-to-left layout and mixed Arabic and Latin text</td><td><a href="https://github.com/ringpackages/pdflib/blob/main/samples/UsingPDFLib/demo_arabic.ring">GitHub</a></td></tr><tr><td><a href="#demoimagesring"><code>demo_images.ring</code></a></td><td>Embedding PNG, JPEG and BMP images</td><td><a href="https://github.com/ringpackages/pdflib/blob/main/samples/UsingPDFLib/demo_images.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="source-code">Source code<a class="anchor" href="#source-code">#</a></h2>
+<h3 id="helloring">hello.ring<a class="anchor" href="#helloring">#</a></h3>
+<details class="src"><summary>samples/UsingPDFLib/hello.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPDFLib/hello.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pdf"</span>)
+	? <span class="s">"Generate File: "</span> + cFileName
+
+	<span class="k">new</span> <span class="t">PDFWriter</span>() {
+		setTitle(<span class="s">"My First PDF"</span>)
+		setFont(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+		drawText(<span class="s">"Hello, World!"</span>, <span class="n">72</span>, <span class="n">700</span>)
+		save(cFileName)
+	}
+
+	? <span class="s">"Done..."</span></code></pre></div></details>
+<h3 id="quickring">quick.ring<a class="anchor" href="#quickring">#</a></h3>
+<details class="src"><summary>samples/UsingPDFLib/quick.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPDFLib/quick.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pdf"</span>)
+	? <span class="s">"Generate File: "</span> + cFileName
+
+	quickPDF(cFileName, <span class="s">"My Document"</span>, [
+		[:title = <span class="s">"Page 1"</span>, :body = <span class="s">"Content for page 1..."</span>],
+		[:title = <span class="s">"Page 2"</span>, :body = <span class="s">"Content for page 2..."</span>]
+	])
+
+	? <span class="s">"Done..."</span></code></pre></div></details>
+<h3 id="invoicering">invoice.ring<a class="anchor" href="#invoicering">#</a></h3>
+<details class="src"><summary>samples/UsingPDFLib/invoice.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPDFLib/invoice.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pdf"</span>)
+	? <span class="s">"Generate File: "</span> + cFileName
+
+	items = [
+    		[<span class="s">"Description"</span>, <span class="s">"Qty"</span>, <span class="s">"Price"</span>, <span class="s">"Total"</span>],
+    		[<span class="s">"Web Design"</span>, <span class="s">"1"</span>, <span class="s">"$2,500"</span>, <span class="s">"$2,500"</span>],
+    		[<span class="s">"Hosting (Annual)"</span>, <span class="s">"1"</span>, <span class="s">"$300"</span>, <span class="s">"$300"</span>],
+    		[<span class="s">"Domain Name"</span>, <span class="s">"2"</span>, <span class="s">"$15"</span>, <span class="s">"$30"</span>]
+	]
+
+	<span class="k">new</span> <span class="t">PDFWriter</span>() {
+		setTitle(<span class="s">"Invoice #1001"</span>)
+		setFont(PDF_HELVETICA_BOLD, <span class="n">28</span>)
+		setTextColor(<span class="s">"navy"</span>)
+		drawText(<span class="s">"INVOICE"</span>, <span class="n">72</span>, <span class="n">760</span>)
+		setFont(PDF_HELVETICA, <span class="n">12</span>)
+		setTextColor(<span class="s">"gray"</span>)
+		drawTextRight(<span class="s">"#INV-1001"</span>, <span class="n">540</span>, <span class="n">760</span>)
+		drawTextRight(<span class="s">"Date: 2025-01-15"</span>, <span class="n">540</span>, <span class="n">740</span>)
+		drawTable(items, <span class="n">72</span>, <span class="n">650</span>, [<span class="n">250</span>, <span class="n">60</span>, <span class="n">80</span>, <span class="n">78</span>], [
+    			:headerBg = <span class="s">"navy"</span>,
+    			:headerFg = <span class="s">"white"</span>
+		])
+		setFont(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+		setTextColor(<span class="s">"black"</span>)
+		drawTextRight(<span class="s">"Total: $2,830.00"</span>, <span class="n">540</span>, <span class="n">540</span>)
+		save(cFileName)
+	}
+
+	? <span class="s">"Done..."</span></code></pre></div></details>
+<h3 id="certificatering">certificate.ring<a class="anchor" href="#certificatering">#</a></h3>
+<details class="src"><summary>samples/UsingPDFLib/certificate.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPDFLib/certificate.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pdf"</span>)
+	? <span class="s">"Generate File: "</span> + cFileName
+
+	<span class="k">new</span> <span class="t">PDFWriter</span>() {
+		setOrientation(PDF_LANDSCAPE)
+		setStrokeColor(<span class="s">"gold"</span>)
+		setLineWidth(<span class="n">4</span>)
+		drawRect(<span class="n">30</span>, <span class="n">30</span>, <span class="n">781</span>, <span class="n">531</span>)
+		setFont(PDF_TIMES_BOLD, <span class="n">36</span>)
+		setTextColor(<span class="s">"navy"</span>)
+		drawTextCentered(<span class="s">"Certificate of Achievement"</span>, <span class="n">420</span>, <span class="n">460</span>)
+		setFont(PDF_TIMES_ITALIC, <span class="n">24</span>)
+		setTextColor(<span class="s">"black"</span>)
+		drawTextCentered(<span class="s">"Jane Smith"</span>, <span class="n">420</span>, <span class="n">350</span>)
+		setFont(PDF_TIMES, <span class="n">14</span>)
+		drawTextCentered(<span class="s">"For outstanding contributions to the team"</span>, <span class="n">420</span>, <span class="n">300</span>)
+		save(cFileName)
+	}
+
+? <span class="s">"Done..."</span></code></pre></div></details>
+<h3 id="galleryring">gallery.ring<a class="anchor" href="#galleryring">#</a></h3>
+<details class="src"><summary>samples/UsingPDFLib/gallery.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPDFLib/gallery.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pdf"</span>)
+	? <span class="s">"Generate File: "</span> + cFileName
+
+	<span class="k">new</span> <span class="t">PDFWriter</span>() {
+		setTitle(<span class="s">"Image Gallery"</span>)
+		drawImage(<span class="s">"images/test2.jpg"</span>, <span class="n">72</span>, <span class="n">560</span>, <span class="n">200</span>, <span class="n">150</span>)
+		drawImage(<span class="s">"images/test1.png"</span>, <span class="n">300</span>, <span class="n">560</span>, <span class="n">120</span>, <span class="n">120</span>)
+		drawImage(<span class="s">"images/test3.bmp"</span>, <span class="n">72</span>, <span class="n">380</span>, <span class="n">180</span>, <span class="n">140</span>)
+		save(cFileName)
+	}
+
+	? <span class="s">"Done..."</span></code></pre></div></details>
+<h3 id="demogeneralring">demo_general.ring<a class="anchor" href="#demogeneralring">#</a></h3>
+<details class="src"><summary>samples/UsingPDFLib/demo_general.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPDFLib/demo_general.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+    PDFLib Demo - PDF Generation in Ring
+    ====================================
+    Demonstrates all features of PDFLib
+*/</span>
+
+<span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">"   PDFLib Demo - PDF Generation in Ring"</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">""</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 1: Hello World</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 1: Hello World..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Hello World"</span>)
+    pdfDoc.<span class="f">setAuthor</span>(<span class="s">"RingPDFLib Demo"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">36</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Hello, PDF World!"</span>, <span class="n">72</span>, <span class="n">700</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"This PDF was generated using RingPDFLib."</span>, <span class="n">72</span>, <span class="n">660</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"A pure Ring implementation with no dependencies."</span>, <span class="n">72</span>, <span class="n">640</span>)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo1_hello.pdf"</span>)
+        ? <span class="s">"  Created: demo1_hello.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo1_hello.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 2: Text and Fonts</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 2: Text and fonts..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Font Showcase"</span>)
+
+    curY = <span class="n">750</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Font Showcase"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">40</span>
+
+    <span class="c"># Helvetica family</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Helvetica Normal - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">22</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Helvetica Bold - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">22</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_ITALIC, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Helvetica Italic - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">22</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLDITALIC, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Helvetica Bold Italic - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">35</span>
+
+    <span class="c"># Times family</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_TIMES, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Times Roman - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">22</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_TIMES_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Times Bold - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">22</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_TIMES_ITALIC, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Times Italic - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">35</span>
+
+    <span class="c"># Courier family</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_COURIER, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Courier - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">22</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_COURIER_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Courier Bold - The quick brown fox jumps."</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">35</span>
+
+    <span class="c"># Font sizes</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">8</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"8pt - Small text"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">15</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"12pt - Normal text"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">20</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">18</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"18pt - Large text"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">28</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">24</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"24pt - Extra large text"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">40</span>
+
+    <span class="c"># Colors</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"red"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Red Text"</span>, <span class="n">72</span>, curY)
+
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"green"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Green Text"</span>, <span class="n">220</span>, curY)
+
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"blue"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Blue Text"</span>, <span class="n">380</span>, curY)
+    curY -= <span class="n">25</span>
+
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"orange"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Orange"</span>, <span class="n">72</span>, curY)
+
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"purple"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Purple"</span>, <span class="n">200</span>, curY)
+
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"#FF6347"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Hex Color"</span>, <span class="n">330</span>, curY)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo2_fonts.pdf"</span>)
+        ? <span class="s">"  Created: demo2_fonts.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo2_fonts.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 3: Paragraphs and Text Alignment</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 3: Paragraphs and alignment..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Paragraphs and Alignment"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Paragraphs &amp; Alignment"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    <span class="c"># Wrapped paragraph</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Left-Aligned Paragraph:"</span>, <span class="n">72</span>, <span class="n">710</span>)
+
+    loremText = <span class="s">"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."</span>
+
+    curY = pdfDoc.<span class="f">drawParagraph</span>(loremText, <span class="n">72</span>, <span class="n">690</span>, <span class="n">468</span>, <span class="n">16</span>)
+    curY -= <span class="n">20</span>
+
+    <span class="c"># Center-aligned</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Center-Aligned Paragraph:"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">20</span>
+
+    curY = pdfDoc.<span class="f">drawParagraphAligned</span>(<span class="s">"This text is centered. It demonstrates paragraph alignment in RingPDFLib. Each line is centered within the specified width."</span>, <span class="n">72</span>, curY, <span class="n">468</span>, <span class="n">16</span>, PDF_ALIGN_CENTER)
+    curY -= <span class="n">20</span>
+
+    <span class="c"># Right-aligned</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Right-Aligned Paragraph:"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">20</span>
+
+    curY = pdfDoc.<span class="f">drawParagraphAligned</span>(<span class="s">"This text is right-aligned. Each line is pushed to the right edge of the specified width."</span>, <span class="n">72</span>, curY, <span class="n">468</span>, <span class="n">16</span>, PDF_ALIGN_RIGHT)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo3_paragraphs.pdf"</span>)
+        ? <span class="s">"  Created: demo3_paragraphs.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo3_paragraphs.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 4: Shapes and Drawing</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 4: Shapes and drawing..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Shapes and Drawing"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Shapes &amp; Drawing"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    <span class="c"># Rectangles</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Rectangles:"</span>, <span class="n">72</span>, <span class="n">710</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawRect</span>(<span class="n">72</span>, <span class="n">660</span>, <span class="n">100</span>, <span class="n">40</span>)
+
+    pdfDoc.<span class="f">setFillColor</span>(<span class="s">"steelblue"</span>)
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">190</span>, <span class="n">660</span>, <span class="n">100</span>, <span class="n">40</span>)
+
+    pdfDoc.<span class="f">setFillColor</span>(<span class="s">"coral"</span>)
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">310</span>, <span class="n">660</span>, <span class="n">100</span>, <span class="n">40</span>)
+
+    <span class="c"># Circles</span>
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Circles:"</span>, <span class="n">72</span>, <span class="n">635</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawCircle</span>(<span class="n">120</span>, <span class="n">585</span>, <span class="n">30</span>)
+
+    pdfDoc.<span class="f">setFillColor</span>(<span class="s">"green"</span>)
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"darkgreen"</span>)
+    pdfDoc.<span class="f">drawFilledCircle</span>(<span class="n">230</span>, <span class="n">585</span>, <span class="n">30</span>)
+
+    pdfDoc.<span class="f">setFillColor</span>(<span class="s">"gold"</span>)
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"orange"</span>)
+    pdfDoc.<span class="f">drawFilledCircle</span>(<span class="n">340</span>, <span class="n">585</span>, <span class="n">30</span>)
+
+    <span class="c"># Ellipses</span>
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Ellipses:"</span>, <span class="n">72</span>, <span class="n">535</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"purple"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawEllipse</span>(<span class="n">130</span>, <span class="n">490</span>, <span class="n">60</span>, <span class="n">30</span>)
+
+    pdfDoc.<span class="f">setFillColor</span>(<span class="s">"pink"</span>)
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"crimson"</span>)
+    pdfDoc.<span class="f">drawFilledEllipse</span>(<span class="n">290</span>, <span class="n">490</span>, <span class="n">50</span>, <span class="n">25</span>)
+
+    <span class="c"># Lines</span>
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Lines:"</span>, <span class="n">72</span>, <span class="n">440</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"red"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">425</span>, <span class="n">250</span>, <span class="n">425</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"blue"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">3</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">410</span>, <span class="n">250</span>, <span class="n">410</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"green"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">setDash</span>([<span class="n">5</span>, <span class="n">3</span>], <span class="n">0</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">395</span>, <span class="n">250</span>, <span class="n">395</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"orange"</span>)
+    pdfDoc.<span class="f">setDash</span>([<span class="n">10</span>, <span class="n">5</span>, <span class="n">3</span>, <span class="n">5</span>], <span class="n">0</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">380</span>, <span class="n">250</span>, <span class="n">380</span>)
+
+    pdfDoc.<span class="f">resetDash</span>()
+
+    <span class="c"># Horizontal rule</span>
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"gray"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+    pdfDoc.<span class="f">drawHorizontalRule</span>(<span class="n">72</span>, <span class="n">350</span>, <span class="n">468</span>)
+
+    <span class="c"># Polygon</span>
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Polygon:"</span>, <span class="n">72</span>, <span class="n">330</span>)
+    pdfDoc.<span class="f">setFillColor</span>(<span class="s">"teal"</span>)
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"darkblue"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawPolygon</span>([[<span class="n">100</span>, <span class="n">260</span>], [<span class="n">150</span>, <span class="n">310</span>], [<span class="n">130</span>, <span class="n">260</span>], [<span class="n">170</span>, <span class="n">290</span>], [<span class="n">80</span>, <span class="n">290</span>]])
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo4_shapes.pdf"</span>)
+        ? <span class="s">"  Created: demo4_shapes.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo4_shapes.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 5: Tables</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 5: Tables..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Tables"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Table Examples"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    <span class="c"># Simple table</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Employee Table:"</span>, <span class="n">72</span>, <span class="n">710</span>)
+
+    tableData = [
+        [<span class="s">"Name"</span>, <span class="s">"Department"</span>, <span class="s">"Salary"</span>, <span class="s">"Location"</span>],
+        [<span class="s">"John Smith"</span>, <span class="s">"Engineering"</span>, <span class="s">"$95,000"</span>, <span class="s">"New York"</span>],
+        [<span class="s">"Alice Brown"</span>, <span class="s">"Marketing"</span>, <span class="s">"$82,000"</span>, <span class="s">"Chicago"</span>],
+        [<span class="s">"Bob Wilson"</span>, <span class="s">"Sales"</span>, <span class="s">"$78,000"</span>, <span class="s">"Austin"</span>],
+        [<span class="s">"Carol Davis"</span>, <span class="s">"Engineering"</span>, <span class="s">"$91,000"</span>, <span class="s">"Seattle"</span>],
+        [<span class="s">"Dave Miller"</span>, <span class="s">"HR"</span>, <span class="s">"$75,000"</span>, <span class="s">"Boston"</span>]
+    ]
+
+    colWidths = [<span class="n">130</span>, <span class="n">120</span>, <span class="n">100</span>, <span class="n">118</span>]
+
+    curY = pdfDoc.<span class="f">drawTable</span>(tableData, <span class="n">72</span>, <span class="n">695</span>, colWidths, [
+        :headerBg = <span class="s">"steelblue"</span>,
+        :headerFg = <span class="s">"white"</span>,
+        :evenRowBg = [<span class="n">230</span>, <span class="n">240</span>, <span class="n">250</span>],
+        :rowHeight = <span class="n">22</span>,
+        :fontSize = <span class="n">10</span>
+    ])
+
+    curY -= <span class="n">30</span>
+
+    <span class="c"># Another table with different styling</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Product Inventory:"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">15</span>
+
+    productData = [
+        [<span class="s">"Product"</span>, <span class="s">"SKU"</span>, <span class="s">"Stock"</span>, <span class="s">"Price"</span>],
+        [<span class="s">"Widget A"</span>, <span class="s">"WDG-001"</span>, <span class="s">"150"</span>, <span class="s">"$12.99"</span>],
+        [<span class="s">"Gadget B"</span>, <span class="s">"GDG-002"</span>, <span class="s">"85"</span>, <span class="s">"$24.50"</span>],
+        [<span class="s">"Tool C"</span>, <span class="s">"TL-003"</span>, <span class="s">"200"</span>, <span class="s">"$8.75"</span>],
+        [<span class="s">"Part D"</span>, <span class="s">"PT-004"</span>, <span class="s">"42"</span>, <span class="s">"$45.00"</span>]
+    ]
+
+    curY = pdfDoc.<span class="f">drawTable</span>(productData, <span class="n">72</span>, curY, [<span class="n">130</span>, <span class="n">110</span>, <span class="n">100</span>, <span class="n">128</span>], [
+        :headerBg = <span class="s">"darkgreen"</span>,
+        :headerFg = <span class="s">"white"</span>,
+        :evenRowBg = [<span class="n">220</span>, <span class="n">240</span>, <span class="n">220</span>],
+        :rowHeight = <span class="n">20</span>,
+        :fontSize = <span class="n">10</span>
+    ])
+
+    curY -= <span class="n">30</span>
+
+    <span class="c"># Auto-width table</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Auto-Width Table:"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">15</span>
+
+    simpleData = [
+        [<span class="s">"Day"</span>, <span class="s">"Temp"</span>, <span class="s">"Weather"</span>],
+        [<span class="s">"Monday"</span>, <span class="s">"72F"</span>, <span class="s">"Sunny"</span>],
+        [<span class="s">"Tuesday"</span>, <span class="s">"68F"</span>, <span class="s">"Cloudy"</span>],
+        [<span class="s">"Wednesday"</span>, <span class="s">"75F"</span>, <span class="s">"Sunny"</span>],
+        [<span class="s">"Thursday"</span>, <span class="s">"61F"</span>, <span class="s">"Rain"</span>]
+    ]
+
+    curY = pdfDoc.<span class="f">drawSimpleTable</span>(simpleData, <span class="n">72</span>, curY, <span class="n">400</span>, [
+        :headerBg = <span class="s">"crimson"</span>,
+        :fontSize = <span class="n">10</span>
+    ])
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo5_tables.pdf"</span>)
+        ? <span class="s">"  Created: demo5_tables.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo5_tables.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 6: Lists</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 6: Lists..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Lists"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Bullet &amp; Numbered Lists"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    <span class="c"># Bullet list</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Features of RingPDFLib:"</span>, <span class="n">72</span>, <span class="n">710</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    curY = pdfDoc.<span class="f">drawBulletList</span>([
+        <span class="s">"Pure Ring implementation"</span>,
+        <span class="s">"No external dependencies needed"</span>,
+        <span class="s">"Multiple page support"</span>,
+        <span class="s">"14 built-in fonts"</span>,
+        <span class="s">"Text formatting and alignment"</span>,
+        <span class="s">"Shapes: rectangles, circles, ellipses"</span>,
+        <span class="s">"Tables with headers and styling"</span>,
+        <span class="s">"Charts: bar and pie"</span>,
+        <span class="s">"Page numbers and headers/footers"</span>
+    ], <span class="n">90</span>, <span class="n">685</span>, <span class="n">20</span>)
+
+    curY -= <span class="n">25</span>
+
+    <span class="c"># Numbered list</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Steps to Create a PDF:"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">20</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    curY = pdfDoc.<span class="f">drawNumberedList</span>([
+        <span class="s">"Load the ringpdflib.ring library"</span>,
+        <span class="s">"Create a new PDFWriter object"</span>,
+        <span class="s">"Set document properties (title, author)"</span>,
+        <span class="s">"Add content: text, shapes, tables"</span>,
+        <span class="s">"Save the document to a file"</span>,
+        <span class="s">"Open the PDF in any viewer"</span>
+    ], <span class="n">90</span>, curY, <span class="n">20</span>)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo6_lists.pdf"</span>)
+        ? <span class="s">"  Created: demo6_lists.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo6_lists.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 7: Multiple Pages</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 7: Multiple pages..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Multi-Page Document"</span>)
+    pdfDoc.<span class="f">setAuthor</span>(<span class="s">"RingPDFLib"</span>)
+
+    <span class="c"># Page 1 - Title page</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">41</span>, <span class="n">98</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">595.28</span>, <span class="n">841.89</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">48</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Annual Report"</span>, <span class="n">297.64</span>, <span class="n">500</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">24</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"2026 Edition"</span>, <span class="n">297.64</span>, <span class="n">450</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">16</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Ring Programming Language"</span>, <span class="n">297.64</span>, <span class="n">350</span>)
+
+    <span class="c"># Page 2 - Content</span>
+    pdfDoc.<span class="f">addPage</span>()
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">28</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Executive Summary"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">740</span>, <span class="n">400</span>, <span class="n">740</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"This document demonstrates the multi-page capability of RingPDFLib. Each page can have its own content, including text, shapes, tables, and charts. The library handles page management automatically."</span>, <span class="n">72</span>, <span class="n">710</span>, <span class="n">468</span>, <span class="n">16</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">18</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Key Highlights"</span>, <span class="n">72</span>, <span class="n">620</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawBulletList</span>([
+        <span class="s">"Revenue grew 24% year-over-year"</span>,
+        <span class="s">"Customer base expanded to 50,000+"</span>,
+        <span class="s">"Launched 3 new product lines"</span>,
+        <span class="s">"Opened offices in 5 new cities"</span>
+    ], <span class="n">90</span>, <span class="n">595</span>, <span class="n">20</span>)
+
+    <span class="c"># Page 3 - Chart page</span>
+    pdfDoc.<span class="f">addPage</span>()
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">28</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Financial Overview"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">740</span>, <span class="n">400</span>, <span class="n">740</span>)
+
+    chartData = [
+        :labels = [<span class="s">"Q1"</span>, <span class="s">"Q2"</span>, <span class="s">"Q3"</span>, <span class="s">"Q4"</span>],
+        :values = [<span class="n">320</span>, <span class="n">450</span>, <span class="n">520</span>, <span class="n">680</span>]
+    ]
+
+    pdfDoc.<span class="f">drawBarChart</span>(chartData, <span class="n">72</span>, <span class="n">450</span>, <span class="n">400</span>, <span class="n">250</span>, [
+        :title = <span class="s">"Quarterly Revenue ($K)"</span>,
+        :showValues = <span class="k">true</span>
+    ])
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo7_multipage.pdf"</span>)
+        ? <span class="s">"  Created: demo7_multipage.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo7_multipage.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 8: Page Numbers and Headers/Footers</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 8: Page numbers and headers/footers..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Headers and Footers"</span>)
+
+    pdfDoc.<span class="f">enablePageNumbers</span>()
+    pdfDoc.<span class="f">setPageNumberFormat</span>(<span class="s">"Page {n} of {total}"</span>)
+    pdfDoc.<span class="f">setHeader</span>(<span class="s">"RingPDFLib Documentation"</span>, PDF_ALIGN_LEFT)
+    pdfDoc.<span class="f">setFooter</span>(<span class="s">"Confidential"</span>, PDF_ALIGN_CENTER)
+
+    <span class="c"># Page 1</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Chapter 1: Introduction"</span>, <span class="n">72</span>, <span class="n">720</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"This is the first page of a multi-page document with headers, footers, and page numbers. The header appears at the top of each page, and the footer and page numbers appear at the bottom."</span>, <span class="n">72</span>, <span class="n">690</span>, <span class="n">468</span>, <span class="n">16</span>)
+
+    <span class="c"># Page 2</span>
+    pdfDoc.<span class="f">addPage</span>()
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Chapter 2: Features"</span>, <span class="n">72</span>, <span class="n">720</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"The second page continues with more content. Notice how headers, footers, and page numbers automatically appear on each page."</span>, <span class="n">72</span>, <span class="n">690</span>, <span class="n">468</span>, <span class="n">16</span>)
+
+    <span class="c"># Page 3</span>
+    pdfDoc.<span class="f">addPage</span>()
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Chapter 3: Conclusion"</span>, <span class="n">72</span>, <span class="n">720</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"The final page demonstrates consistent formatting across all pages in the document."</span>, <span class="n">72</span>, <span class="n">690</span>, <span class="n">468</span>, <span class="n">16</span>)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo8_headers.pdf"</span>)
+        ? <span class="s">"  Created: demo8_headers.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo8_headers.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 9: Bar Chart</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 9: Bar chart..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Bar Chart"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Sales Report"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    salesData = [
+        :labels = [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>, <span class="s">"Apr"</span>, <span class="s">"May"</span>, <span class="s">"Jun"</span>],
+        :values = [<span class="n">85</span>, <span class="n">120</span>, <span class="n">95</span>, <span class="n">150</span>, <span class="n">130</span>, <span class="n">170</span>]
+    ]
+
+    pdfDoc.<span class="f">drawBarChart</span>(salesData, <span class="n">72</span>, <span class="n">400</span>, <span class="n">450</span>, <span class="n">280</span>, [
+        :title = <span class="s">"Monthly Sales (Units)"</span>,
+        :showValues = <span class="k">true</span>,
+        :colors = [[<span class="n">66</span>,<span class="n">133</span>,<span class="n">244</span>], [<span class="n">52</span>,<span class="n">168</span>,<span class="n">83</span>], [<span class="n">251</span>,<span class="n">188</span>,<span class="n">4</span>], [<span class="n">234</span>,<span class="n">67</span>,<span class="n">53</span>], [<span class="n">171</span>,<span class="n">71</span>,<span class="n">188</span>], [<span class="n">255</span>,<span class="n">109</span>,<span class="n">0</span>]]
+    ])
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo9_bar_chart.pdf"</span>)
+        ? <span class="s">"  Created: demo9_bar_chart.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo9_bar_chart.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 10: Pie Chart</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 10: Pie chart..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Pie Chart"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Market Share Analysis"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    marketData = [
+        :labels = [<span class="s">"Product A"</span>, <span class="s">"Product B"</span>, <span class="s">"Product C"</span>, <span class="s">"Product D"</span>, <span class="s">"Other"</span>],
+        :values = [<span class="n">35</span>, <span class="n">25</span>, <span class="n">20</span>, <span class="n">12</span>, <span class="n">8</span>]
+    ]
+
+    pdfDoc.<span class="f">drawPieChart</span>(marketData, <span class="n">250</span>, <span class="n">500</span>, <span class="n">120</span>, [
+        :showLegend = <span class="k">true</span>
+    ])
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo10_pie_chart.pdf"</span>)
+        ? <span class="s">"  Created: demo10_pie_chart.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo10_pie_chart.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 11: Watermark</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 11: Watermark..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Watermark Demo"</span>)
+
+    <span class="c"># Content first</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Important Document"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"This document contains a watermark. Watermarks are useful for marking documents as drafts, confidential, or for branding purposes. The watermark appears behind the text content."</span>, <span class="n">72</span>, <span class="n">710</span>, <span class="n">468</span>, <span class="n">16</span>)
+
+    <span class="c"># Add watermark</span>
+    pdfDoc.<span class="f">drawWatermark</span>(<span class="s">"CONFIDENTIAL"</span>, [
+        :fontSize = <span class="n">60</span>,
+        :color = [<span class="n">220</span>, <span class="n">220</span>, <span class="n">220</span>],
+        :angle = <span class="n">45</span>
+    ])
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo11_watermark.pdf"</span>)
+        ? <span class="s">"  Created: demo11_watermark.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo11_watermark.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 12: Landscape Page</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 12: Landscape orientation..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Landscape Page"</span>)
+    pdfDoc.<span class="f">setOrientation</span>(PDF_LANDSCAPE)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">28</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Landscape Orientation"</span>, <span class="n">72</span>, <span class="n">520</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"This page uses landscape orientation for wider content."</span>, <span class="n">72</span>, <span class="n">480</span>)
+
+    <span class="c"># Wide table</span>
+    wideData = [
+        [<span class="s">"Region"</span>, <span class="s">"Q1 Sales"</span>, <span class="s">"Q2 Sales"</span>, <span class="s">"Q3 Sales"</span>, <span class="s">"Q4 Sales"</span>, <span class="s">"Total"</span>, <span class="s">"Growth"</span>],
+        [<span class="s">"North"</span>, <span class="s">"$120K"</span>, <span class="s">"$135K"</span>, <span class="s">"$142K"</span>, <span class="s">"$160K"</span>, <span class="s">"$557K"</span>, <span class="s">"+15%"</span>],
+        [<span class="s">"South"</span>, <span class="s">"$98K"</span>, <span class="s">"$105K"</span>, <span class="s">"$112K"</span>, <span class="s">"$125K"</span>, <span class="s">"$440K"</span>, <span class="s">"+12%"</span>],
+        [<span class="s">"East"</span>, <span class="s">"$145K"</span>, <span class="s">"$150K"</span>, <span class="s">"$155K"</span>, <span class="s">"$170K"</span>, <span class="s">"$620K"</span>, <span class="s">"+8%"</span>],
+        [<span class="s">"West"</span>, <span class="s">"$110K"</span>, <span class="s">"$118K"</span>, <span class="s">"$130K"</span>, <span class="s">"$145K"</span>, <span class="s">"$503K"</span>, <span class="s">"+18%"</span>]
+    ]
+
+    pdfDoc.<span class="f">drawTable</span>(wideData, <span class="n">72</span>, <span class="n">440</span>, [<span class="n">100</span>, <span class="n">90</span>, <span class="n">90</span>, <span class="n">90</span>, <span class="n">90</span>, <span class="n">90</span>, <span class="n">90</span>], [
+        :headerBg = <span class="s">"steelblue"</span>,
+        :headerFg = <span class="s">"white"</span>,
+        :evenRowBg = [<span class="n">235</span>, <span class="n">240</span>, <span class="n">250</span>],
+        :rowHeight = <span class="n">24</span>,
+        :fontSize = <span class="n">11</span>
+    ])
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo12_landscape.pdf"</span>)
+        ? <span class="s">"  Created: demo12_landscape.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo12_landscape.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 13: Business Report</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 13: Business report..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Business Report"</span>)
+    pdfDoc.<span class="f">setAuthor</span>(<span class="s">"Ring Corporation"</span>)
+    pdfDoc.<span class="f">enablePageNumbers</span>()
+
+    <span class="c"># --- Title Page ---</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">33</span>, <span class="n">37</span>, <span class="n">41</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">595.28</span>, <span class="n">841.89</span>)
+
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">66</span>, <span class="n">133</span>, <span class="n">244</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">350</span>, <span class="n">595.28</span>, <span class="n">200</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">42</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Business Report"</span>, <span class="n">297.64</span>, <span class="n">465</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">20</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Q4 2026 Performance Review"</span>, <span class="n">297.64</span>, <span class="n">420</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Prepared by the Analytics Team"</span>, <span class="n">297.64</span>, <span class="n">380</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">150</span>, <span class="n">150</span>, <span class="n">150</span>])
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Ring Corporation - January 2026"</span>, <span class="n">297.64</span>, <span class="n">200</span>)
+
+    <span class="c"># --- Page 2: KPI Overview ---</span>
+    pdfDoc.<span class="f">addPage</span>()
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Key Performance Indicators"</span>, <span class="n">72</span>, <span class="n">760</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">66</span>, <span class="n">133</span>, <span class="n">244</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">3</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">750</span>, <span class="n">300</span>, <span class="n">750</span>)
+
+    <span class="c"># KPI Cards</span>
+    kpiX = <span class="n">72</span>
+    kpiY = <span class="n">680</span>
+    kpiW = <span class="n">145</span>
+    kpiH = <span class="n">70</span>
+
+    <span class="c"># Card 1</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">230</span>, <span class="n">240</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">66</span>, <span class="n">133</span>, <span class="n">244</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawFilledRect</span>(kpiX, kpiY, kpiW, kpiH)
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">66</span>, <span class="n">133</span>, <span class="n">244</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"REVENUE"</span>, kpiX + <span class="n">10</span>, kpiY + kpiH - <span class="n">15</span>)
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">22</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"$2.4M"</span>, kpiX + <span class="n">10</span>, kpiY + <span class="n">15</span>)
+
+    <span class="c"># Card 2</span>
+    kpiX += kpiW + <span class="n">15</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">220</span>, <span class="n">245</span>, <span class="n">220</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">52</span>, <span class="n">168</span>, <span class="n">83</span>])
+    pdfDoc.<span class="f">drawFilledRect</span>(kpiX, kpiY, kpiW, kpiH)
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">52</span>, <span class="n">168</span>, <span class="n">83</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"GROWTH"</span>, kpiX + <span class="n">10</span>, kpiY + kpiH - <span class="n">15</span>)
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">22</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"+24%"</span>, kpiX + <span class="n">10</span>, kpiY + <span class="n">15</span>)
+
+    <span class="c"># Card 3</span>
+    kpiX += kpiW + <span class="n">15</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">255</span>, <span class="n">240</span>, <span class="n">220</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">255</span>, <span class="n">109</span>, <span class="n">0</span>])
+    pdfDoc.<span class="f">drawFilledRect</span>(kpiX, kpiY, kpiW, kpiH)
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">255</span>, <span class="n">109</span>, <span class="n">0</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"CUSTOMERS"</span>, kpiX + <span class="n">10</span>, kpiY + kpiH - <span class="n">15</span>)
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">22</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"12,450"</span>, kpiX + <span class="n">10</span>, kpiY + <span class="n">15</span>)
+
+    <span class="c"># Chart</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Quarterly Revenue Trend"</span>, <span class="n">72</span>, <span class="n">620</span>)
+
+    chartData = [
+        :labels = [<span class="s">"Q1"</span>, <span class="s">"Q2"</span>, <span class="s">"Q3"</span>, <span class="s">"Q4"</span>],
+        :values = [<span class="n">480</span>, <span class="n">520</span>, <span class="n">610</span>, <span class="n">680</span>]
+    ]
+    pdfDoc.<span class="f">drawBarChart</span>(chartData, <span class="n">72</span>, <span class="n">350</span>, <span class="n">450</span>, <span class="n">240</span>, [
+        :showValues = <span class="k">true</span>,
+        :colors = [[<span class="n">66</span>,<span class="n">133</span>,<span class="n">244</span>], [<span class="n">66</span>,<span class="n">133</span>,<span class="n">244</span>], [<span class="n">66</span>,<span class="n">133</span>,<span class="n">244</span>], [<span class="n">52</span>,<span class="n">168</span>,<span class="n">83</span>]]
+    ])
+
+    <span class="c"># Summary table</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Department Performance"</span>, <span class="n">72</span>, <span class="n">310</span>)
+
+    deptData = [
+        [<span class="s">"Department"</span>, <span class="s">"Revenue"</span>, <span class="s">"Target"</span>, <span class="s">"Status"</span>],
+        [<span class="s">"Engineering"</span>, <span class="s">"$890K"</span>, <span class="s">"$800K"</span>, <span class="s">"Exceeded"</span>],
+        [<span class="s">"Sales"</span>, <span class="s">"$720K"</span>, <span class="s">"$700K"</span>, <span class="s">"Exceeded"</span>],
+        [<span class="s">"Marketing"</span>, <span class="s">"$340K"</span>, <span class="s">"$400K"</span>, <span class="s">"Below"</span>],
+        [<span class="s">"Support"</span>, <span class="s">"$450K"</span>, <span class="s">"$450K"</span>, <span class="s">"On Target"</span>]
+    ]
+
+    pdfDoc.<span class="f">drawTable</span>(deptData, <span class="n">72</span>, <span class="n">295</span>, [<span class="n">130</span>, <span class="n">110</span>, <span class="n">110</span>, <span class="n">118</span>], [
+        :headerBg = [<span class="n">33</span>, <span class="n">37</span>, <span class="n">41</span>],
+        :headerFg = <span class="s">"white"</span>,
+        :evenRowBg = [<span class="n">245</span>, <span class="n">245</span>, <span class="n">245</span>],
+        :fontSize = <span class="n">10</span>
+    ])
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo13_business.pdf"</span>)
+        ? <span class="s">"  Created: demo13_business.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo13_business.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 14: Letter Size</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 14: Letter size page..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setPageSize</span>(PDF_LETTER)
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"US Letter Size"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"US Letter Size (8.5 x 11 in)"</span>, <span class="n">72</span>, <span class="n">720</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"This document uses US Letter page size (612 x 792 points)."</span>, <span class="n">72</span>, <span class="n">690</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"The default page size is A4 (595.28 x 841.89 points)."</span>, <span class="n">72</span>, <span class="n">670</span>)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo14_letter.pdf"</span>)
+        ? <span class="s">"  Created: demo14_letter.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo14_letter.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 15: Quick PDF Function</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 15: Quick PDF function..."</span>
+
+    quickPDF(<span class="s">"demo15_quick.pdf"</span>, <span class="s">"Quick Document"</span>, [
+        [:title = <span class="s">"Quick PDF Generation"</span>, :body = <span class="s">"This PDF was created using the quickPDF function. It provides a simple way to create basic documents with minimal code."</span>],
+        [:title = <span class="s">"Second Page"</span>, :body = <span class="s">"The quick function supports multiple pages. Each page can have a title and body text."</span>]
+    ])
+    ? <span class="s">"  Created: demo15_quick.pdf"</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">"   All demos completed!"</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"Created files:"</span>
+    ? <span class="s">"  1.  demo1_hello.pdf - Hello World"</span>
+    ? <span class="s">"  2.  demo2_fonts.pdf - Fonts and colors"</span>
+    ? <span class="s">"  3.  demo3_paragraphs.pdf - Paragraphs and alignment"</span>
+    ? <span class="s">"  4.  demo4_shapes.pdf - Shapes and drawing"</span>
+    ? <span class="s">"  5.  demo5_tables.pdf - Tables"</span>
+    ? <span class="s">"  6.  demo6_lists.pdf - Bullet and numbered lists"</span>
+    ? <span class="s">"  7.  demo7_multipage.pdf - Multiple pages"</span>
+    ? <span class="s">"  8.  demo8_headers.pdf - Headers, footers, page numbers"</span>
+    ? <span class="s">"  9.  demo9_bar_chart.pdf - Bar chart"</span>
+    ? <span class="s">"  10. demo10_pie_chart.pdf - Pie chart"</span>
+    ? <span class="s">"  11. demo11_watermark.pdf - Watermark"</span>
+    ? <span class="s">"  12. demo12_landscape.pdf - Landscape orientation"</span>
+    ? <span class="s">"  13. demo13_business.pdf - Complete business report"</span>
+    ? <span class="s">"  14. demo14_letter.pdf - US Letter page size"</span>
+    ? <span class="s">"  15. demo15_quick.pdf - Quick function"</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"Open these files in any PDF viewer."</span></code></pre></div></details>
+<h3 id="demoarabicring">demo_arabic.ring<a class="anchor" href="#demoarabicring">#</a></h3>
+<details class="src"><summary>samples/UsingPDFLib/demo_arabic.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPDFLib/demo_arabic.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+    PDFLib - Arabic Text Demo
+    =========================
+    Demonstrates Arabic text rendering with:
+    - Contextual letter shaping (isolated/initial/medial/final)
+    - Right-to-left text layout
+    - Mixed Arabic/English text
+    - Arabic paragraphs with word wrapping   
+*/</span>
+
+<span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">"   PDFLib - Arabic Text Demo"</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">""</span>
+
+    arabicFontFile = <span class="s">"font/arial.ttf"</span>
+
+    ? <span class="s">"Using font: "</span> + arabicFontFile
+    ? <span class="s">""</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 1: Basic Arabic Text</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 1: Basic Arabic text..."</span>
+
+    pdf = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdf.<span class="f">setTitle</span>(<span class="s">"Arabic Text Demo"</span>)
+    pdf.<span class="f">setAuthor</span>(<span class="s">"RingPDFLib"</span>)
+
+    <span class="c"># Load Arabic font</span>
+    pdf.<span class="f">loadArabicFont</span>(arabicFontFile, <span class="s">"Arabic"</span>)
+
+    <span class="c"># Title bar</span>
+    pdf.<span class="f">setFillColor</span>([<span class="n">0</span>, <span class="n">100</span>, <span class="n">60</span>])
+    pdf.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">790</span>, <span class="n">595.28</span>, <span class="n">52</span>)
+
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">22</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"RingPDFLib - Arabic Text Support"</span>, <span class="n">72</span>, <span class="n">812</span>)
+
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+    pdf.<span class="f">drawTextRight</span>(<span class="s">"Pure Ring Implementation"</span>, <span class="n">523</span>, <span class="n">796</span>)
+
+    <span class="c"># Section 1: Basic Arabic Words</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">0</span>, <span class="n">100</span>, <span class="n">60</span>])
+    pdf.<span class="f">drawText</span>(<span class="s">"1. Basic Arabic Text"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdf.<span class="f">setStrokeColor</span>([<span class="n">0</span>, <span class="n">100</span>, <span class="n">60</span>])
+    pdf.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdf.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">743</span>, <span class="n">300</span>, <span class="n">743</span>)
+
+    <span class="c"># Arabic text samples</span>
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">28</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+
+    <span class="c"># "Bismillah" (In the name of God)</span>
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"بسم الله الرحمن الرحيم"</span>, <span class="n">523</span>, <span class="n">700</span>)
+
+    <span class="c"># "Hello World"</span>
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">24</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"مرحبا بالعالم"</span>, <span class="n">523</span>, <span class="n">660</span>)
+
+    <span class="c"># "Ring Programming Language"</span>
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"لغة البرمجة رينج"</span>, <span class="n">523</span>, <span class="n">625</span>)
+
+    <span class="c"># "King Saud University"</span>
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"جامعة الملك سعود"</span>, <span class="n">523</span>, <span class="n">590</span>)
+
+    <span class="c"># English label</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Bismillah al-Rahman al-Rahim"</span>, <span class="n">72</span>, <span class="n">700</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Marhaba bil-Alam (Hello World)"</span>, <span class="n">72</span>, <span class="n">660</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Ring Programming Language"</span>, <span class="n">72</span>, <span class="n">625</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"King Saud University"</span>, <span class="n">72</span>, <span class="n">590</span>)
+
+    <span class="c"># Section 2: Letter Forms Demonstration</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">0</span>, <span class="n">100</span>, <span class="n">60</span>])
+    pdf.<span class="f">drawText</span>(<span class="s">"2. Contextual Letter Shaping"</span>, <span class="n">72</span>, <span class="n">540</span>)
+
+    pdf.<span class="f">setStrokeColor</span>([<span class="n">0</span>, <span class="n">100</span>, <span class="n">60</span>])
+    pdf.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdf.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">533</span>, <span class="n">340</span>, <span class="n">533</span>)
+
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Arabic letters change shape based on position:"</span>, <span class="n">72</span>, <span class="n">515</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Isolated - Initial - Medial - Final"</span>, <span class="n">72</span>, <span class="n">500</span>)
+
+    <span class="c"># Show different words that demonstrate shaping</span>
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">22</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+
+    <span class="c"># "Muhammad" - shows medial/initial/final forms</span>
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"محمود"</span>, <span class="n">523</span>, <span class="n">470</span>)
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Mahmoud"</span>, <span class="n">72</span>, <span class="n">470</span>)
+
+    <span class="c"># "Abdullah" </span>
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">22</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"فايد"</span>, <span class="n">523</span>, <span class="n">440</span>)
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Fayed"</span>, <span class="n">72</span>, <span class="n">440</span>)
+
+    <span class="c"># "Computer Science"</span>
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">22</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"علوم الحاسب"</span>, <span class="n">523</span>, <span class="n">410</span>)
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Computer Science"</span>, <span class="n">72</span>, <span class="n">410</span>)
+
+    <span class="c"># "Artificial Intelligence"</span>
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">22</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"الذكاء الاصطناعي"</span>, <span class="n">523</span>, <span class="n">380</span>)
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Artificial Intelligence"</span>, <span class="n">72</span>, <span class="n">380</span>)
+
+    <span class="c"># "Research and Development"</span>
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">22</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"البحث والتطوير"</span>, <span class="n">523</span>, <span class="n">350</span>)
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Research and Development"</span>, <span class="n">72</span>, <span class="n">350</span>)
+
+    <span class="c"># Section 3: Arabic Paragraph</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">0</span>, <span class="n">100</span>, <span class="n">60</span>])
+    pdf.<span class="f">drawText</span>(<span class="s">"3. Arabic Paragraph (RTL Word Wrap)"</span>, <span class="n">72</span>, <span class="n">300</span>)
+
+    pdf.<span class="f">setStrokeColor</span>([<span class="n">0</span>, <span class="n">100</span>, <span class="n">60</span>])
+    pdf.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdf.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">293</span>, <span class="n">380</span>, <span class="n">293</span>)
+
+    <span class="c"># Background for paragraph</span>
+    pdf.<span class="f">setFillColor</span>([<span class="n">250</span>, <span class="n">248</span>, <span class="n">240</span>])
+    pdf.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">190</span>, <span class="n">170</span>])
+    pdf.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdf.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">130</span>, <span class="n">451</span>, <span class="n">150</span>)
+
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">18</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">40</span>, <span class="n">40</span>, <span class="n">40</span>])
+    pdf.<span class="f">drawArabicParagraph</span>(<span class="s">"لغة البرمجة رينج هي لغة برمجة حديثة وسهلة التعلم تم تصميمها لتكون بسيطة وقوية في نفس الوقت وتدعم البرمجة الكائنية والبرمجة الوظيفية وتوفر مكتبات متعددة للتطوير"</span>, <span class="n">523</span>, <span class="n">265</span>, <span class="n">441</span>, <span class="n">30</span>)
+
+    <span class="c"># Footer note</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">9</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    pdf.<span class="f">drawTextCentered</span>(<span class="s">"Generated by RingPDFLib with pure Ring Arabic text support"</span>, <span class="n">297.64</span>, <span class="n">100</span>)
+
+    <span class="k">if</span> pdf.<span class="f">save</span>(<span class="s">"demo_arabic_text.pdf"</span>)
+        ? <span class="s">"  Created: demo_arabic_text.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo_arabic_text.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 2: Arabic + English Mixed Document</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 2: Mixed Arabic/English document..."</span>
+
+    pdf = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdf.<span class="f">setTitle</span>(<span class="s">"Mixed Language Document"</span>)
+    pdf.<span class="f">loadArabicFont</span>(arabicFontFile, <span class="s">"Arabic"</span>)
+
+    <span class="c"># Header</span>
+    pdf.<span class="f">setFillColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">790</span>, <span class="n">595.28</span>, <span class="n">52</span>)
+
+    <span class="c"># Draw English and Arabic title halves separately</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">20</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdf.<span class="f">drawTextCentered</span>(<span class="s">"Research Summary"</span>, <span class="n">200</span>, <span class="n">810</span>)
+
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">22</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"ملخص البحث"</span>, <span class="n">460</span>, <span class="n">810</span>)
+
+    <span class="c"># Left column: English</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">drawText</span>(<span class="s">"Abstract"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdf.<span class="f">setStrokeColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">setLineWidth</span>(<span class="n">1.5</span>)
+    pdf.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">744</span>, <span class="n">160</span>, <span class="n">744</span>)
+
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    curY = pdf.<span class="f">drawParagraph</span>(<span class="s">"This paper presents a novel approach to developing Terminal User Interface (TUI) frameworks using prompt-driven development methodology with large language models."</span>, <span class="n">72</span>, <span class="n">725</span>, <span class="n">200</span>, <span class="n">15</span>)
+    curY -= <span class="n">10</span>
+    curY = pdf.<span class="f">drawParagraph</span>(<span class="s">"The Ring programming language serves as the implementation platform, demonstrating the effectiveness of AI-assisted software development."</span>, <span class="n">72</span>, curY, <span class="n">200</span>, <span class="n">15</span>)
+
+    <span class="c"># Right column: Arabic</span>
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">16</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"الملخص"</span>, <span class="n">523</span>, <span class="n">750</span>)
+
+    pdf.<span class="f">setStrokeColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">drawLine</span>(<span class="n">523</span>, <span class="n">744</span>, <span class="n">470</span>, <span class="n">744</span>)
+
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">14</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    curY2 = pdf.<span class="f">drawArabicParagraph</span>(<span class="s">"يقدم هذا البحث منهجية جديدة لتطوير واجهات المستخدم النصية باستخدام التطوير الموجه بالأوامر مع نماذج اللغة الكبيرة"</span>, <span class="n">523</span>, <span class="n">722</span>, <span class="n">200</span>, <span class="n">22</span>)
+    curY2 -= <span class="n">10</span>
+    curY2 = pdf.<span class="f">drawArabicParagraph</span>(<span class="s">"تعتبر لغة البرمجة رينج منصة التنفيذ الرئيسية لهذا المشروع"</span>, <span class="n">523</span>, curY2, <span class="n">200</span>, <span class="n">22</span>)
+
+    <span class="c"># Divider</span>
+    minY = curY
+    <span class="k">if</span> curY2 &lt; minY minY = curY2 <span class="k">ok</span>
+    minY -= <span class="n">20</span>
+
+    pdf.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+    pdf.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+    pdf.<span class="f">drawLine</span>(<span class="n">297</span>, <span class="n">750</span>, <span class="n">297</span>, minY)
+
+    <span class="c"># Keywords section</span>
+    minY -= <span class="n">20</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">12</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">drawText</span>(<span class="s">"Keywords:"</span>, <span class="n">72</span>, minY)
+
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdf.<span class="f">drawText</span>(<span class="s">"Ring Language, TUI, Prompt-Driven Development, AI"</span>, <span class="n">155</span>, minY)
+
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">14</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"الكلمات المفتاحية:"</span>, <span class="n">523</span>, minY)
+
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">13</span>)
+    pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"رينج، واجهة نصية، ذكاء اصطناعي"</span>, <span class="n">523</span>, minY - <span class="n">22</span>)
+
+    <span class="c"># Table with bilingual content</span>
+    minY -= <span class="n">70</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">drawText</span>(<span class="s">"Project Details"</span>, <span class="n">72</span>, minY)
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">16</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"تفاصيل المشروع"</span>, <span class="n">523</span>, minY)
+
+    minY -= <span class="n">10</span>
+
+    tableData = [
+        [<span class="s">"Field / الحقل"</span>, <span class="s">"Value / القيمة"</span>],
+        [<span class="s">"Language / اللغة"</span>, <span class="s">"Ring / رينج"</span>],
+        [<span class="s">"Framework / الإطار"</span>, <span class="s">"TUI / واجهة نصية"</span>],
+        [<span class="s">"University / الجامعة"</span>, <span class="s">"King Saud / جامعة الملك سعود"</span>],
+        [<span class="s">"Status / الحالة"</span>, <span class="s">"Active / نشط"</span>]
+    ]
+
+    curY = pdf.<span class="f">drawTable</span>(tableData, <span class="n">72</span>, minY, [<span class="n">200</span>, <span class="n">268</span>], [
+        :headerBg = [<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>],
+        :headerFg = <span class="s">"white"</span>,
+        :evenRowBg = [<span class="n">240</span>, <span class="n">245</span>, <span class="n">255</span>],
+        :rowHeight = <span class="n">25</span>,
+        :fontSize = <span class="n">11</span>,
+        :arabicFont = <span class="s">"Arabic"</span>
+    ])
+
+    <span class="c"># Section: Pure Arabic Table</span>
+    curY -= <span class="n">30</span>
+    pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdf.<span class="f">setTextColor</span>([<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>])
+    pdf.<span class="f">drawText</span>(<span class="s">"Pure Arabic Table"</span>, <span class="n">72</span>, curY)
+    pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">16</span>)
+    pdf.<span class="f">drawArabicText</span>(<span class="s">"جدول عربي"</span>, <span class="n">523</span>, curY)
+
+    curY -= <span class="n">10</span>
+
+    arabicTableData = [
+        [<span class="s">"الحقل"</span>, <span class="s">"القيمة"</span>],
+        [<span class="s">"اللغة"</span>, <span class="s">"رينج"</span>],
+        [<span class="s">"الإطار"</span>, <span class="s">"واجهة نصية"</span>],
+        [<span class="s">"الجامعة"</span>, <span class="s">"جامعة الملك سعود"</span>],
+        [<span class="s">"الحالة"</span>, <span class="s">"نشط"</span>],
+        [<span class="s">"المدينة"</span>, <span class="s">"الرياض"</span>]
+    ]
+
+    curY = pdf.<span class="f">drawTable</span>(arabicTableData, <span class="n">72</span>, curY, [<span class="n">200</span>, <span class="n">268</span>], [
+        :headerBg = [<span class="n">25</span>, <span class="n">50</span>, <span class="n">100</span>],
+        :headerFg = <span class="s">"white"</span>,
+        :evenRowBg = [<span class="n">240</span>, <span class="n">245</span>, <span class="n">255</span>],
+        :rowHeight = <span class="n">25</span>,
+        :fontSize = <span class="n">11</span>,
+        :arabicFont = <span class="s">"Arabic"</span>
+    ])
+
+    <span class="k">if</span> pdf.<span class="f">save</span>(<span class="s">"demo_arabic_mixed.pdf"</span>)
+        ? <span class="s">"  Created: demo_arabic_mixed.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo_arabic_mixed.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">"   Arabic demos completed!"</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"Created files:"</span>
+    ? <span class="s">"  1. demo_arabic_text.pdf  - Basic Arabic text with shaping"</span>
+    ? <span class="s">"  2. demo_arabic_mixed.pdf - Mixed Arabic/English document"</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"Features demonstrated:"</span>
+    ? <span class="s">"  - UTF-8 Arabic text decoding"</span>
+    ? <span class="s">"  - Contextual letter shaping (4 forms per letter)"</span>
+    ? <span class="s">"  - Right-to-left text layout"</span>
+    ? <span class="s">"  - Arabic paragraph with word wrapping"</span>
+    ? <span class="s">"  - Mixed bilingual documents and tables"</span>
+    ? <span class="s">"  - Pure Arabic tables"</span>
+    ? <span class="s">"  - TrueType font embedding with CIDFont"</span></code></pre></div></details>
+<h3 id="demoimagesring">demo_images.ring<a class="anchor" href="#demoimagesring">#</a></h3>
+<details class="src"><summary>samples/UsingPDFLib/demo_images.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPDFLib/demo_images.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+    PDFLib - Images Demo
+    ====================
+    Demonstrates embedding PNG, JPEG and BMP images in PDF
+*/</span>
+
+<span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+C_IMAGE_TEST1 = <span class="s">"images/test1.png"</span>
+C_IMAGE_TEST2 = <span class="s">"images/test2.jpg"</span>
+C_IMAGE_TEST3 = <span class="s">"images/test3.bmp"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">"   PDFLib - Images Demo"</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">""</span>
+
+    <span class="c"># Check which test images exist</span>
+    img1Exists = fexists(C_IMAGE_TEST1)
+    img2Exists = fexists(C_IMAGE_TEST2)
+    img3Exists = fexists(C_IMAGE_TEST3)
+
+    ? <span class="s">"Image files found:"</span>
+    <span class="k">if</span> img1Exists ? <span class="s">"  [OK]  images/test1.png"</span> <span class="k">else</span> ? <span class="s">"  [--]  images/test1.png not found"</span> <span class="k">ok</span>
+    <span class="k">if</span> img2Exists ? <span class="s">"  [OK]  images/test2.jpg"</span> <span class="k">else</span> ? <span class="s">"  [--]  images/test2.jpg not found"</span> <span class="k">ok</span>
+    <span class="k">if</span> img3Exists ? <span class="s">"  [OK]  images/test3.bmp"</span> <span class="k">else</span> ? <span class="s">"  [--]  images/test3.bmp not found"</span> <span class="k">ok</span>
+    ? <span class="s">""</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 1: Single Image Per Page (Gallery Style)</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 1: Image gallery..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Image Gallery"</span>)
+    pdfDoc.<span class="f">setAuthor</span>(<span class="s">"RingPDFLib"</span>)
+    pdfDoc.<span class="f">enablePageNumbers</span>()
+
+    <span class="c"># === Page 1: PNG Image ===</span>
+
+    <span class="c"># Title bar</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">41</span>, <span class="n">98</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">790</span>, <span class="n">595.28</span>, <span class="n">52</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Image Gallery"</span>, <span class="n">72</span>, <span class="n">805</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawTextRight</span>(<span class="s">"RingPDFLib Demo"</span>, <span class="n">523</span>, <span class="n">805</span>)
+
+    <span class="c"># Section</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">18</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"1. PNG Image (images/test1.png)"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">41</span>, <span class="n">98</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">743</span>, <span class="n">350</span>, <span class="n">743</span>)
+
+    <span class="k">if</span> img1Exists
+        <span class="c"># Image border/frame</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">245</span>, <span class="n">245</span>, <span class="n">250</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">210</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">67</span>, <span class="n">387</span>, <span class="n">460</span>, <span class="n">340</span>)
+        
+        <span class="c"># Draw the image</span>
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, <span class="n">72</span>, <span class="n">392</span>, <span class="n">450</span>, <span class="n">330</span>)
+        
+        <span class="c"># Caption</span>
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_ITALIC, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Figure 1: PNG format image embedded in PDF"</span>, <span class="n">297</span>, <span class="n">373</span>)
+    <span class="k">else</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">255</span>, <span class="n">240</span>, <span class="n">240</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">220</span>, <span class="n">180</span>, <span class="n">180</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">500</span>, <span class="n">450</span>, <span class="n">200</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"red"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"images/test1.png not found"</span>, <span class="n">297</span>, <span class="n">610</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Place a PNG file named test1.png in the images folder"</span>, <span class="n">297</span>, <span class="n">585</span>)
+    <span class="k">ok</span>
+
+    <span class="c"># Info box</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">240</span>, <span class="n">248</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">176</span>, <span class="n">196</span>, <span class="n">222</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">260</span>, <span class="n">450</span>, <span class="n">90</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">11</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">41</span>, <span class="n">98</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"About PNG Format:"</span>, <span class="n">82</span>, <span class="n">330</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"PNG (Portable Network Graphics) supports lossless compression,"</span>, <span class="n">82</span>, <span class="n">312</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"transparency (alpha channel), and is ideal for graphics, logos,"</span>, <span class="n">82</span>, <span class="n">298</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"screenshots, and images requiring sharp edges."</span>, <span class="n">82</span>, <span class="n">284</span>)
+
+    <span class="c"># === Page 2: JPEG Image ===</span>
+    pdfDoc.<span class="f">addPage</span>()
+
+    <span class="c"># Title bar</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">234</span>, <span class="n">67</span>, <span class="n">53</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">790</span>, <span class="n">595.28</span>, <span class="n">52</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Image Gallery"</span>, <span class="n">72</span>, <span class="n">805</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawTextRight</span>(<span class="s">"RingPDFLib Demo"</span>, <span class="n">523</span>, <span class="n">805</span>)
+
+    <span class="c"># Section</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">18</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">180</span>, <span class="n">30</span>, <span class="n">20</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"2. JPEG Image (images/test2.jpg)"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">234</span>, <span class="n">67</span>, <span class="n">53</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">743</span>, <span class="n">350</span>, <span class="n">743</span>)
+
+    <span class="k">if</span> img2Exists
+        <span class="c"># Image frame</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">245</span>, <span class="n">245</span>, <span class="n">250</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">210</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">67</span>, <span class="n">387</span>, <span class="n">460</span>, <span class="n">340</span>)
+        
+        <span class="c"># Draw the image</span>
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, <span class="n">72</span>, <span class="n">392</span>, <span class="n">450</span>, <span class="n">330</span>)
+        
+        <span class="c"># Caption</span>
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_ITALIC, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Figure 2: JPEG format image embedded in PDF"</span>, <span class="n">297</span>, <span class="n">373</span>)
+    <span class="k">else</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">255</span>, <span class="n">240</span>, <span class="n">240</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">220</span>, <span class="n">180</span>, <span class="n">180</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">500</span>, <span class="n">450</span>, <span class="n">200</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"red"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"images/test2.jpg not found"</span>, <span class="n">297</span>, <span class="n">610</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Place a JPEG file named test2.jpg in the images folder"</span>, <span class="n">297</span>, <span class="n">585</span>)
+    <span class="k">ok</span>
+
+    <span class="c"># Info box</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">255</span>, <span class="n">245</span>, <span class="n">245</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">222</span>, <span class="n">180</span>, <span class="n">180</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">260</span>, <span class="n">450</span>, <span class="n">90</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">11</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">234</span>, <span class="n">67</span>, <span class="n">53</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"About JPEG Format:"</span>, <span class="n">82</span>, <span class="n">330</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"JPEG uses lossy compression, making it ideal for photographs"</span>, <span class="n">82</span>, <span class="n">312</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"and complex images with smooth color gradients. Files are"</span>, <span class="n">82</span>, <span class="n">298</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"typically much smaller than PNG for photo content."</span>, <span class="n">82</span>, <span class="n">284</span>)
+
+    <span class="c"># === Page 3: BMP Image ===</span>
+    pdfDoc.<span class="f">addPage</span>()
+
+    <span class="c"># Title bar</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">52</span>, <span class="n">168</span>, <span class="n">83</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">790</span>, <span class="n">595.28</span>, <span class="n">52</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Image Gallery"</span>, <span class="n">72</span>, <span class="n">805</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">drawTextRight</span>(<span class="s">"RingPDFLib Demo"</span>, <span class="n">523</span>, <span class="n">805</span>)
+
+    <span class="c"># Section</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">18</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">30</span>, <span class="n">120</span>, <span class="n">50</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"3. BMP Image (images/test3.bmp)"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">52</span>, <span class="n">168</span>, <span class="n">83</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">743</span>, <span class="n">350</span>, <span class="n">743</span>)
+
+    <span class="k">if</span> img3Exists
+        <span class="c"># Image frame</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">245</span>, <span class="n">245</span>, <span class="n">250</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">210</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">67</span>, <span class="n">387</span>, <span class="n">460</span>, <span class="n">340</span>)
+        
+        <span class="c"># Draw the image</span>
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST3, <span class="n">72</span>, <span class="n">392</span>, <span class="n">450</span>, <span class="n">330</span>)
+        
+        <span class="c"># Caption</span>
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_ITALIC, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Figure 3: BMP format image embedded in PDF"</span>, <span class="n">297</span>, <span class="n">373</span>)
+    <span class="k">else</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">255</span>, <span class="n">240</span>, <span class="n">240</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">220</span>, <span class="n">180</span>, <span class="n">180</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">500</span>, <span class="n">450</span>, <span class="n">200</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"red"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"images/test3.bmp not found"</span>, <span class="n">297</span>, <span class="n">610</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Place a BMP file named test3.bmp in the images folder"</span>, <span class="n">297</span>, <span class="n">585</span>)
+    <span class="k">ok</span>
+
+    <span class="c"># Info box</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">240</span>, <span class="n">255</span>, <span class="n">240</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">180</span>, <span class="n">220</span>, <span class="n">180</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">260</span>, <span class="n">450</span>, <span class="n">90</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">11</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">52</span>, <span class="n">168</span>, <span class="n">83</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"About BMP Format:"</span>, <span class="n">82</span>, <span class="n">330</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"BMP (Bitmap) is an uncompressed image format native to Windows."</span>, <span class="n">82</span>, <span class="n">312</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"It stores raw pixel data without compression, resulting in larger"</span>, <span class="n">82</span>, <span class="n">298</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"file sizes but preserving exact pixel values."</span>, <span class="n">82</span>, <span class="n">284</span>)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo_images_gallery.pdf"</span>)
+        ? <span class="s">"  Created: demo_images_gallery.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo_images_gallery.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 2: Multiple Images on One Page</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 2: Multiple images on one page..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Multiple Images Layout"</span>)
+
+    <span class="c"># Title</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">33</span>, <span class="n">37</span>, <span class="n">41</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">795</span>, <span class="n">595.28</span>, <span class="n">47</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">22</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Multiple Images - Side by Side"</span>, <span class="n">297.64</span>, <span class="n">810</span>)
+
+    <span class="c"># Row 1 - Two images side by side</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Row 1: PNG and JPEG Side by Side"</span>, <span class="n">72</span>, <span class="n">755</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+
+    <span class="k">if</span> img1Exists
+        <span class="c"># Left image frame</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">248</span>, <span class="n">248</span>, <span class="n">248</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">575</span>, <span class="n">220</span>, <span class="n">165</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, <span class="n">75</span>, <span class="n">578</span>, <span class="n">214</span>, <span class="n">159</span>)
+    <span class="k">ok</span>
+
+    <span class="k">if</span> img2Exists
+        <span class="c"># Right image frame</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">248</span>, <span class="n">248</span>, <span class="n">248</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">310</span>, <span class="n">575</span>, <span class="n">220</span>, <span class="n">165</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, <span class="n">313</span>, <span class="n">578</span>, <span class="n">214</span>, <span class="n">159</span>)
+    <span class="k">ok</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">9</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+    <span class="k">if</span> img1Exists pdfDoc.<span class="f">drawTextCentered</span>(C_IMAGE_TEST1, <span class="n">182</span>, <span class="n">562</span>) <span class="k">ok</span>
+    <span class="k">if</span> img2Exists pdfDoc.<span class="f">drawTextCentered</span>(C_IMAGE_TEST2, <span class="n">420</span>, <span class="n">562</span>) <span class="k">ok</span>
+
+    <span class="c"># Row 2 - BMP image centered</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Row 2: BMP Image Centered"</span>, <span class="n">72</span>, <span class="n">535</span>)
+
+    <span class="k">if</span> img3Exists
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">248</span>, <span class="n">248</span>, <span class="n">248</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">148</span>, <span class="n">345</span>, <span class="n">300</span>, <span class="n">175</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST3, <span class="n">151</span>, <span class="n">348</span>, <span class="n">294</span>, <span class="n">169</span>)
+        
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">9</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(C_IMAGE_TEST3, <span class="n">297</span>, <span class="n">332</span>)
+    <span class="k">ok</span>
+
+    <span class="c"># Row 3 - Three thumbnails</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Row 3: Three Thumbnails"</span>, <span class="n">72</span>, <span class="n">310</span>)
+
+    thumbW = <span class="n">135</span>
+    thumbH = <span class="n">100</span>
+    thumbY = <span class="n">190</span>
+    gap = <span class="n">22</span>
+
+    <span class="k">if</span> img1Exists
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">248</span>, <span class="n">248</span>, <span class="n">248</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, thumbY, thumbW, thumbH)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, <span class="n">75</span>, thumbY + <span class="n">3</span>, thumbW - <span class="n">6</span>, thumbH - <span class="n">6</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">8</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"PNG"</span>, <span class="n">72</span> + thumbW / <span class="n">2</span>, thumbY - <span class="n">12</span>)
+    <span class="k">ok</span>
+
+    <span class="k">if</span> img2Exists
+        thX = <span class="n">72</span> + thumbW + gap
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">248</span>, <span class="n">248</span>, <span class="n">248</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(thX, thumbY, thumbW, thumbH)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, thX + <span class="n">3</span>, thumbY + <span class="n">3</span>, thumbW - <span class="n">6</span>, thumbH - <span class="n">6</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">8</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"JPEG"</span>, thX + thumbW / <span class="n">2</span>, thumbY - <span class="n">12</span>)
+    <span class="k">ok</span>
+
+    <span class="k">if</span> img3Exists
+        thX = <span class="n">72</span> + (thumbW + gap) * <span class="n">2</span>
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">248</span>, <span class="n">248</span>, <span class="n">248</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+        pdfDoc.<span class="f">drawFilledRect</span>(thX, thumbY, thumbW, thumbH)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST3, thX + <span class="n">3</span>, thumbY + <span class="n">3</span>, thumbW - <span class="n">6</span>, thumbH - <span class="n">6</span>)
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">8</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"BMP"</span>, thX + thumbW / <span class="n">2</span>, thumbY - <span class="n">12</span>)
+    <span class="k">ok</span>
+
+    <span class="c"># Format comparison note</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">255</span>, <span class="n">255</span>, <span class="n">240</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">220</span>, <span class="n">200</span>, <span class="n">150</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, <span class="n">80</span>, <span class="n">450</span>, <span class="n">80</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">11</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">130</span>, <span class="n">100</span>, <span class="n">20</span>])
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Supported Image Formats:"</span>, <span class="n">82</span>, <span class="n">142</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">10</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"JPEG (.jpg) - Best for photos, small file size, lossy compression"</span>, <span class="n">82</span>, <span class="n">125</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"PNG  (.png) - Best for graphics/logos, lossless, supports transparency"</span>, <span class="n">82</span>, <span class="n">110</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"BMP  (.bmp) - Uncompressed, large file size, exact pixel data"</span>, <span class="n">82</span>, <span class="n">95</span>)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo_images_layout.pdf"</span>)
+        ? <span class="s">"  Created: demo_images_layout.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo_images_layout.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 3: Image with Text Wrap Around</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 3: Image with text flow..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Image with Text"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">26</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Travel Magazine"</span>, <span class="n">72</span>, <span class="n">760</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">752</span>, <span class="n">523</span>, <span class="n">752</span>)
+
+    <span class="c"># Lead paragraph</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+
+    curY = pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"Welcome to our monthly travel feature. In this issue we explore some of the most breathtaking destinations around the world and share our favorite photographs from recent journeys."</span>, <span class="n">72</span>, <span class="n">730</span>, <span class="n">451</span>, <span class="n">16</span>)
+    curY -= <span class="n">20</span>
+
+    <span class="c"># Image on the right with text on left</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Featured Destination"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">20</span>
+
+    <span class="k">if</span> img1Exists
+        <span class="c"># Place image on the right</span>
+        imgW = <span class="n">200</span>
+        imgH = <span class="n">150</span>
+        imgX = <span class="n">323</span>
+        imgY = curY - imgH
+        
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">240</span>, <span class="n">240</span>, <span class="n">240</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">180</span>, <span class="n">180</span>, <span class="n">180</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+        pdfDoc.<span class="f">drawFilledRect</span>(imgX - <span class="n">3</span>, imgY - <span class="n">3</span>, imgW + <span class="n">6</span>, imgH + <span class="n">6</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, imgX, imgY, imgW, imgH)
+        
+        <span class="c"># Text flows beside the image (narrower width)</span>
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>([<span class="n">60</span>, <span class="n">60</span>, <span class="n">60</span>])
+        textWidth = imgX - <span class="n">72</span> - <span class="n">15</span>
+        curY = pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"The ancient city offers a stunning blend of history and modern culture. Walking through its cobblestone streets, visitors are transported back in time to an era of magnificent architecture and rich traditions."</span>, <span class="n">72</span>, curY, textWidth, <span class="n">15</span>)
+        curY -= <span class="n">5</span>
+        curY = pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"Local markets overflow with colorful textiles, aromatic spices, and handcrafted goods that tell stories of generations of artisans."</span>, <span class="n">72</span>, curY, textWidth, <span class="n">15</span>)
+        
+        <span class="c"># After image, full-width text</span>
+        <span class="k">if</span> curY &gt; imgY
+            curY = imgY - <span class="n">15</span>
+        <span class="k">ok</span>
+    <span class="k">else</span>
+        curY -= <span class="n">10</span>
+    <span class="k">ok</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">60</span>, <span class="n">60</span>, <span class="n">60</span>])
+    curY = pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"Beyond the historic center, natural wonders await. Crystal-clear waters and dramatic mountain landscapes make this region a paradise for nature lovers and adventure seekers alike. Whether hiking through dense forests or relaxing on sun-drenched beaches, every moment offers a new discovery."</span>, <span class="n">72</span>, curY, <span class="n">451</span>, <span class="n">15</span>)
+    curY -= <span class="n">25</span>
+
+    <span class="c"># Second section with image on the left</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Culinary Journey"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">20</span>
+
+    <span class="k">if</span> img2Exists
+        imgW = <span class="n">180</span>
+        imgH = <span class="n">130</span>
+        imgX = <span class="n">72</span>
+        imgY = curY - imgH
+        
+        pdfDoc.<span class="f">setFillColor</span>([<span class="n">240</span>, <span class="n">240</span>, <span class="n">240</span>])
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">180</span>, <span class="n">180</span>, <span class="n">180</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+        pdfDoc.<span class="f">drawFilledRect</span>(imgX - <span class="n">3</span>, imgY - <span class="n">3</span>, imgW + <span class="n">6</span>, imgH + <span class="n">6</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, imgX, imgY, imgW, imgH)
+        
+        <span class="c"># Text flows to the right of image</span>
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>([<span class="n">60</span>, <span class="n">60</span>, <span class="n">60</span>])
+        textX = imgX + imgW + <span class="n">15</span>
+        textWidth = <span class="n">523</span> - textX
+        curY = pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"No visit is complete without sampling the local cuisine. From street food vendors serving sizzling specialties to elegant restaurants offering fusion dishes that blend traditional recipes with contemporary techniques."</span>, textX, curY, textWidth, <span class="n">15</span>)
+        curY -= <span class="n">5</span>
+        curY = pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"The seafood markets are particularly renowned, offering the freshest catch prepared with techniques passed down through centuries."</span>, textX, curY, textWidth, <span class="n">15</span>)
+        
+        <span class="k">if</span> curY &gt; imgY
+            curY = imgY - <span class="n">15</span>
+        <span class="k">ok</span>
+    <span class="k">else</span>
+        curY -= <span class="n">10</span>
+    <span class="k">ok</span>
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">60</span>, <span class="n">60</span>, <span class="n">60</span>])
+    curY = pdfDoc.<span class="f">drawParagraph</span>(<span class="s">"We hope these images and stories inspire your next adventure. Travel opens our minds, enriches our souls, and connects us with people and places that forever change our perspective on the world."</span>, <span class="n">72</span>, curY, <span class="n">451</span>, <span class="n">15</span>)
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo_images_text.pdf"</span>)
+        ? <span class="s">"  Created: demo_images_text.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo_images_text.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 4: Image Sizes and Scaling</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 4: Image sizes and scaling..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Image Scaling Demo"</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">24</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Image Scaling &amp; Sizing"</span>, <span class="n">72</span>, <span class="n">760</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">752</span>, <span class="n">380</span>, <span class="n">752</span>)
+
+    <span class="k">if</span> img2Exists
+        <span class="c"># Small</span>
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">12</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+        pdfDoc.<span class="f">drawText</span>(<span class="s">"Small (80 x 60)"</span>, <span class="n">72</span>, <span class="n">720</span>)
+        
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+        pdfDoc.<span class="f">drawRect</span>(<span class="n">71</span>, <span class="n">649</span>, <span class="n">82</span>, <span class="n">62</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, <span class="n">72</span>, <span class="n">650</span>, <span class="n">80</span>, <span class="n">60</span>)
+        
+        <span class="c"># Medium</span>
+        pdfDoc.<span class="f">drawText</span>(<span class="s">"Medium (200 x 150)"</span>, <span class="n">200</span>, <span class="n">720</span>)
+        
+        pdfDoc.<span class="f">drawRect</span>(<span class="n">199</span>, <span class="n">559</span>, <span class="n">202</span>, <span class="n">152</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, <span class="n">200</span>, <span class="n">560</span>, <span class="n">200</span>, <span class="n">150</span>)
+        
+        <span class="c"># Large</span>
+        pdfDoc.<span class="f">drawText</span>(<span class="s">"Large (400 x 250)"</span>, <span class="n">72</span>, <span class="n">530</span>)
+        
+        pdfDoc.<span class="f">drawRect</span>(<span class="n">71</span>, <span class="n">269</span>, <span class="n">402</span>, <span class="n">252</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, <span class="n">72</span>, <span class="n">270</span>, <span class="n">400</span>, <span class="n">250</span>)
+        
+        <span class="c"># Stretched</span>
+        pdfDoc.<span class="f">drawText</span>(<span class="s">"Stretched Wide (450 x 80)"</span>, <span class="n">72</span>, <span class="n">240</span>)
+        
+        pdfDoc.<span class="f">drawRect</span>(<span class="n">71</span>, <span class="n">149</span>, <span class="n">452</span>, <span class="n">82</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, <span class="n">72</span>, <span class="n">150</span>, <span class="n">450</span>, <span class="n">80</span>)
+
+    <span class="k">elseif</span> img1Exists
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">12</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+        pdfDoc.<span class="f">drawText</span>(<span class="s">"Small (80 x 60)"</span>, <span class="n">72</span>, <span class="n">720</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, <span class="n">72</span>, <span class="n">650</span>, <span class="n">80</span>, <span class="n">60</span>)
+        
+        pdfDoc.<span class="f">drawText</span>(<span class="s">"Medium (200 x 150)"</span>, <span class="n">200</span>, <span class="n">720</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, <span class="n">200</span>, <span class="n">560</span>, <span class="n">200</span>, <span class="n">150</span>)
+        
+        pdfDoc.<span class="f">drawText</span>(<span class="s">"Large (400 x 250)"</span>, <span class="n">72</span>, <span class="n">530</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, <span class="n">72</span>, <span class="n">270</span>, <span class="n">400</span>, <span class="n">250</span>)
+    <span class="k">else</span>
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+        pdfDoc.<span class="f">setTextColor</span>(<span class="s">"red"</span>)
+        pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"No test images found for scaling demo"</span>, <span class="n">297</span>, <span class="n">500</span>)
+    <span class="k">ok</span>
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo_images_scaling.pdf"</span>)
+        ? <span class="s">"  Created: demo_images_scaling.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo_images_scaling.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    <span class="c"># Demo 5: Photo Report with All Three Formats</span>
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">"Demo 5: Photo report..."</span>
+
+    pdfDoc = <span class="k">new</span> <span class="t">PDFWriter</span>()
+    pdfDoc.<span class="f">setTitle</span>(<span class="s">"Photo Report"</span>)
+    pdfDoc.<span class="f">setAuthor</span>(<span class="s">"RingPDFLib"</span>)
+    pdfDoc.<span class="f">enablePageNumbers</span>()
+    pdfDoc.<span class="f">setHeader</span>(<span class="s">"Photo Report - Confidential"</span>, PDF_ALIGN_LEFT)
+
+    <span class="c"># === Cover Page ===</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">25</span>, <span class="n">25</span>, <span class="n">50</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">595.28</span>, <span class="n">841.89</span>)
+
+    <span class="c"># Decorative line</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">66</span>, <span class="n">133</span>, <span class="n">244</span>])
+    pdfDoc.<span class="f">drawFilledRectNoStroke</span>(<span class="n">60</span>, <span class="n">440</span>, <span class="n">475</span>, <span class="n">4</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">40</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"white"</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Photo Report"</span>, <span class="n">297.64</span>, <span class="n">520</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">18</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">150</span>, <span class="n">180</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Image Format Comparison"</span>, <span class="n">297.64</span>, <span class="n">470</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">14</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">180</span>, <span class="n">180</span>, <span class="n">200</span>])
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Generated by RingPDFLib"</span>, <span class="n">297.64</span>, <span class="n">370</span>)
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"Demonstrating PNG, JPEG, and BMP Support"</span>, <span class="n">297.64</span>, <span class="n">345</span>)
+
+    <span class="c"># === Page 2: Comparison Table + Images ===</span>
+    pdfDoc.<span class="f">addPage</span>()
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">22</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Format Comparison"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">742</span>, <span class="n">320</span>, <span class="n">742</span>)
+
+    <span class="c"># Comparison table</span>
+    compData = [
+        [<span class="s">"Property"</span>, <span class="s">"JPEG"</span>, <span class="s">"PNG"</span>, <span class="s">"BMP"</span>],
+        [<span class="s">"Compression"</span>, <span class="s">"Lossy"</span>, <span class="s">"Lossless"</span>, <span class="s">"None"</span>],
+        [<span class="s">"File Size"</span>, <span class="s">"Small"</span>, <span class="s">"Medium"</span>, <span class="s">"Large"</span>],
+        [<span class="s">"Transparency"</span>, <span class="s">"No"</span>, <span class="s">"Yes (Alpha)"</span>, <span class="s">"No"</span>],
+        [<span class="s">"Best For"</span>, <span class="s">"Photos"</span>, <span class="s">"Graphics"</span>, <span class="s">"Raw Data"</span>],
+        [<span class="s">"Color Depth"</span>, <span class="s">"24-bit"</span>, <span class="s">"24/32-bit"</span>, <span class="s">"24-bit"</span>],
+        [<span class="s">"Extension"</span>, <span class="s">".jpg / .jpeg"</span>, <span class="s">".png"</span>, <span class="s">".bmp"</span>]
+    ]
+
+    curY = pdfDoc.<span class="f">drawTable</span>(compData, <span class="n">72</span>, <span class="n">725</span>, [<span class="n">100</span>, <span class="n">118</span>, <span class="n">125</span>, <span class="n">125</span>], [
+        :headerBg = [<span class="n">33</span>, <span class="n">37</span>, <span class="n">41</span>],
+        :headerFg = <span class="s">"white"</span>,
+        :evenRowBg = [<span class="n">240</span>, <span class="n">245</span>, <span class="n">250</span>],
+        :rowHeight = <span class="n">22</span>,
+        :fontSize = <span class="n">10</span>
+    ])
+
+    curY -= <span class="n">60</span>
+
+    <span class="c"># Show all three images side by side</span>
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Sample Images"</span>, <span class="n">72</span>, curY)
+    curY -= <span class="n">60</span>
+
+    imgW = <span class="n">140</span>
+    imgH = <span class="n">105</span>
+
+    <span class="c"># PNG</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">230</span>, <span class="n">240</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">100</span>, <span class="n">140</span>, <span class="n">220</span>])
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+    pdfDoc.<span class="f">drawFilledRect</span>(<span class="n">72</span>, curY - imgH - <span class="n">5</span>, imgW + <span class="n">10</span>, imgH + <span class="n">30</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">9</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">41</span>, <span class="n">98</span>, <span class="n">255</span>])
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"PNG"</span>, <span class="n">72</span> + (imgW + <span class="n">10</span>) / <span class="n">2</span>, curY + <span class="n">10</span>)
+
+    <span class="k">if</span> img1Exists
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, <span class="n">77</span>, curY - imgH, imgW, imgH)
+    <span class="k">ok</span>
+
+    <span class="c"># JPEG</span>
+    startX2 = <span class="n">72</span> + imgW + <span class="n">20</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">255</span>, <span class="n">235</span>, <span class="n">230</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">220</span>, <span class="n">100</span>, <span class="n">80</span>])
+    pdfDoc.<span class="f">drawFilledRect</span>(startX2, curY - imgH - <span class="n">5</span>, imgW + <span class="n">10</span>, imgH + <span class="n">30</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">9</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">234</span>, <span class="n">67</span>, <span class="n">53</span>])
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"JPEG"</span>, startX2 + (imgW + <span class="n">10</span>) / <span class="n">2</span>, curY + <span class="n">10</span>)
+
+    <span class="k">if</span> img2Exists
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, startX2 + <span class="n">5</span>, curY - imgH, imgW, imgH)
+    <span class="k">ok</span>
+
+    <span class="c"># BMP</span>
+    startX3 = startX2 + imgW + <span class="n">20</span>
+    pdfDoc.<span class="f">setFillColor</span>([<span class="n">230</span>, <span class="n">255</span>, <span class="n">235</span>])
+    pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">80</span>, <span class="n">180</span>, <span class="n">100</span>])
+    pdfDoc.<span class="f">drawFilledRect</span>(startX3, curY - imgH - <span class="n">5</span>, imgW + <span class="n">10</span>, imgH + <span class="n">30</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">9</span>)
+    pdfDoc.<span class="f">setTextColor</span>([<span class="n">52</span>, <span class="n">168</span>, <span class="n">83</span>])
+    pdfDoc.<span class="f">drawTextCentered</span>(<span class="s">"BMP"</span>, startX3 + (imgW + <span class="n">10</span>) / <span class="n">2</span>, curY + <span class="n">10</span>)
+
+    <span class="k">if</span> img3Exists
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST3, startX3 + <span class="n">5</span>, curY - imgH, imgW, imgH)
+    <span class="k">ok</span>
+
+    <span class="c"># === Page 3: Full Size Showcase ===</span>
+    pdfDoc.<span class="f">addPage</span>()
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">22</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"Full Size Showcase"</span>, <span class="n">72</span>, <span class="n">750</span>)
+
+    pdfDoc.<span class="f">setStrokeColor</span>(<span class="s">"navy"</span>)
+    pdfDoc.<span class="f">setLineWidth</span>(<span class="n">2</span>)
+    pdfDoc.<span class="f">drawLine</span>(<span class="n">72</span>, <span class="n">742</span>, <span class="n">320</span>, <span class="n">742</span>)
+
+    pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">11</span>)
+    pdfDoc.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+    pdfDoc.<span class="f">drawText</span>(<span class="s">"All three images displayed at 451 x 200 points:"</span>, <span class="n">72</span>, <span class="n">720</span>)
+
+    curY = <span class="n">690</span>
+
+    <span class="k">if</span> img1Exists
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>([<span class="n">41</span>, <span class="n">98</span>, <span class="n">255</span>])
+        pdfDoc.<span class="f">drawText</span>(C_IMAGE_TEST1, <span class="n">72</span>, curY)
+        curY -= <span class="n">10</span>
+        
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+        pdfDoc.<span class="f">drawRect</span>(<span class="n">71</span>, curY - <span class="n">201</span>, <span class="n">453</span>, <span class="n">202</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST1, <span class="n">72</span>, curY - <span class="n">200</span>, <span class="n">451</span>, <span class="n">200</span>)
+        curY -= <span class="n">220</span>
+    <span class="k">ok</span>
+
+    <span class="k">if</span> img2Exists
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>([<span class="n">234</span>, <span class="n">67</span>, <span class="n">53</span>])
+        pdfDoc.<span class="f">drawText</span>(C_IMAGE_TEST2, <span class="n">72</span>, curY)
+        curY -= <span class="n">10</span>
+        
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+        pdfDoc.<span class="f">drawRect</span>(<span class="n">71</span>, curY - <span class="n">201</span>, <span class="n">453</span>, <span class="n">202</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST2, <span class="n">72</span>, curY - <span class="n">200</span>, <span class="n">451</span>, <span class="n">200</span>)
+        curY -= <span class="n">220</span>
+    <span class="k">ok</span>
+
+    <span class="k">if</span> img3Exists
+        <span class="k">if</span> curY &lt; <span class="n">250</span>
+            pdfDoc.<span class="f">addPage</span>()
+            curY = <span class="n">750</span>
+        <span class="k">ok</span>
+        
+        pdfDoc.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">11</span>)
+        pdfDoc.<span class="f">setTextColor</span>([<span class="n">52</span>, <span class="n">168</span>, <span class="n">83</span>])
+        pdfDoc.<span class="f">drawText</span>(C_IMAGE_TEST3, <span class="n">72</span>, curY)
+        curY -= <span class="n">10</span>
+        
+        pdfDoc.<span class="f">setStrokeColor</span>([<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>])
+        pdfDoc.<span class="f">setLineWidth</span>(<span class="n">0.5</span>)
+        pdfDoc.<span class="f">drawRect</span>(<span class="n">71</span>, curY - <span class="n">201</span>, <span class="n">453</span>, <span class="n">202</span>)
+        pdfDoc.<span class="f">drawImage</span>(C_IMAGE_TEST3, <span class="n">72</span>, curY - <span class="n">200</span>, <span class="n">451</span>, <span class="n">200</span>)
+    <span class="k">ok</span>
+
+    <span class="k">if</span> pdfDoc.<span class="f">save</span>(<span class="s">"demo_images_report.pdf"</span>)
+        ? <span class="s">"  Created: demo_images_report.pdf"</span>
+    <span class="k">else</span>
+        ? <span class="s">"  FAILED: demo_images_report.pdf"</span>
+    <span class="k">ok</span>
+
+    <span class="c"># ------------------------------------------------------------------</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">"   All image demos completed!"</span>
+    ? <span class="s">"=============================================="</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"Created files:"</span>
+    ? <span class="s">"  1. demo_images_gallery.pdf  - One image per page gallery"</span>
+    ? <span class="s">"  2. demo_images_layout.pdf   - Multiple images on one page"</span>
+    ? <span class="s">"  3. demo_images_text.pdf     - Images with text flow"</span>
+    ? <span class="s">"  4. demo_images_scaling.pdf  - Different sizes and scaling"</span>
+    ? <span class="s">"  5. demo_images_report.pdf   - Full photo report"</span>
+    ? <span class="s">""</span>
+    ? <span class="s">"Supported image formats: JPEG (.jpg), PNG (.png), BMP (.bmp)"</span></code></pre></div></details>
+<div class="pager"><a href="examples.html"><small>Previous</small>Examples</a><a class="next" href="api-document.html"><small>Next</small>Document, pages and text</a></div>
+<footer class="site">PDFLib - PDF generation for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

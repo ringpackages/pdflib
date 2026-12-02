@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document, pages and text · PDFLib</title>
+<meta name="description" content="The constructor, document settings, pages, fonts, Arabic and Unicode text, colors, text and paragraphs.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">P</span>PDFLib<small>PDF generation for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-document.html" class="cur">Document, pages and text</a>
+<a href="api-drawing.html">Drawing, tables, images and output</a>
+</nav>
+<main>
+<article>
+<h1>Document, pages and text</h1><p class="lead">The constructor, document settings, pages, fonts, Arabic and Unicode text, colors, text and paragraphs.</p>
+<h2 id="constructor">Constructor<a class="anchor" href="#constructor">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>pdf = <span class="k">new</span> <span class="t">PDFWriter</span>()</code></pre></div>
+<p>Creates a new PDF document with one blank A4 page. All 14 PDF standard fonts are pre-registered and ready to use — no font files required.</p>
+<h2 id="document-settings">Document Settings<a class="anchor" href="#document-settings">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setPageSize(size)</code></td><td>Page size constant — see Page Sizes table</td></tr><tr><td><code>setOrientation(orient)</code></td><td><code>PDF_PORTRAIT</code> or <code>PDF_LANDSCAPE</code></td></tr><tr><td><code>setMargins(left, top, right, bottom)</code></td><td>Margins in points (72 pt = 1 inch). Default: 72 all sides</td></tr><tr><td><code>setTitle(text)</code></td><td>Document title</td></tr><tr><td><code>setAuthor(text)</code></td><td>Author name</td></tr><tr><td><code>setSubject(text)</code></td><td>Subject</td></tr><tr><td><code>setKeywords(text)</code></td><td>Keywords</td></tr><tr><td><code>setCreator(text)</code></td><td>Creator application name</td></tr></tbody></table></div>
+<h2 id="page-sizes">Page Sizes<a class="anchor" href="#page-sizes">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Points</th><th>Physical</th></tr></thead><tbody><tr><td><code>PDF_A4</code></td><td>595.28 × 841.89</td><td>210 × 297 mm</td></tr><tr><td><code>PDF_A3</code></td><td>841.89 × 1190.55</td><td>297 × 420 mm</td></tr><tr><td><code>PDF_A5</code></td><td>419.53 × 595.28</td><td>148 × 210 mm</td></tr><tr><td><code>PDF_LETTER</code></td><td>612 × 792</td><td>8.5 × 11 in</td></tr><tr><td><code>PDF_LEGAL</code></td><td>612 × 1008</td><td>8.5 × 14 in</td></tr><tr><td><code>PDF_TABLOID</code></td><td>792 × 1224</td><td>11 × 17 in</td></tr></tbody></table></div>
+<h2 id="page-management">Page Management<a class="anchor" href="#page-management">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>addPage()</code></td><td>self</td><td>Add a new page and switch to it</td></tr><tr><td><code>selectPage(n)</code></td><td>self</td><td>Switch to page n (1-based)</td></tr><tr><td><code>getPageCount()</code></td><td>number</td><td>Total number of pages</td></tr><tr><td><code>getPageWidth()</code></td><td>number</td><td>Current page width in points</td></tr><tr><td><code>getPageHeight()</code></td><td>number</td><td>Current page height in points</td></tr><tr><td><code>getContentWidth()</code></td><td>number</td><td>Page width minus left and right margins</td></tr><tr><td><code>getContentHeight()</code></td><td>number</td><td>Page height minus top and bottom margins</td></tr></tbody></table></div>
+<h2 id="fonts">Fonts<a class="anchor" href="#fonts">#</a></h2>
+<p>PDFLib supports two categories of fonts: <strong>PDF standard fonts</strong> for Latin text, and <strong>TrueType fonts</strong> for Arabic/Unicode text.</p>
+<h3 id="pdf-standard-fonts">PDF Standard Fonts<a class="anchor" href="#pdf-standard-fonts">#</a></h3>
+<p>The PDF specification (ISO 32000) defines 14 standard fonts that every conforming PDF viewer is required to have built in. PDFLib references these by name only — <strong>no font files are shipped or embedded</strong>; the viewer supplies the glyphs. This makes standard-font PDFs very small.</p>
+<p>Set the active font with <code>setFont(fontName, size)</code> or change only the size with <code>setFontSize(size)</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">18</span>)
+pdf.<span class="f">setFontSize</span>(<span class="n">12</span>)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>PDF Font Name</th><th>Style</th></tr></thead><tbody><tr><td><code>PDF_HELVETICA</code></td><td>Helvetica</td><td>Sans-serif</td></tr><tr><td><code>PDF_HELVETICA_BOLD</code></td><td>Helvetica-Bold</td><td>Sans-serif bold</td></tr><tr><td><code>PDF_HELVETICA_ITALIC</code></td><td>Helvetica-Oblique</td><td>Sans-serif italic</td></tr><tr><td><code>PDF_HELVETICA_BOLDITALIC</code></td><td>Helvetica-BoldOblique</td><td>Sans-serif bold italic</td></tr><tr><td><code>PDF_TIMES</code></td><td>Times-Roman</td><td>Serif</td></tr><tr><td><code>PDF_TIMES_BOLD</code></td><td>Times-Bold</td><td>Serif bold</td></tr><tr><td><code>PDF_TIMES_ITALIC</code></td><td>Times-Italic</td><td>Serif italic</td></tr><tr><td><code>PDF_TIMES_BOLDITALIC</code></td><td>Times-BoldItalic</td><td>Serif bold italic</td></tr><tr><td><code>PDF_COURIER</code></td><td>Courier</td><td>Monospace</td></tr><tr><td><code>PDF_COURIER_BOLD</code></td><td>Courier-Bold</td><td>Monospace bold</td></tr><tr><td><code>PDF_COURIER_ITALIC</code></td><td>Courier-Oblique</td><td>Monospace italic</td></tr><tr><td><code>PDF_COURIER_BOLDITALIC</code></td><td>Courier-BoldOblique</td><td>Monospace bold italic</td></tr><tr><td><code>PDF_SYMBOL</code></td><td>Symbol</td><td>Greek and mathematical symbols</td></tr><tr><td><code>PDF_ZAPFDINGBATS</code></td><td>ZapfDingbats</td><td>Decorative dingbats</td></tr></tbody></table></div>
+<div class="callout note"><span class="t">Note</span><p><strong>Note:</strong> Standard fonts only cover the Latin-1 (Western) character set. They do not support Arabic, Hebrew, Chinese, or other non-Latin scripts. For Arabic text, a TrueType font must be loaded separately — see the <a href="#arabic-unicode-text">Arabic / Unicode Text</a> section.</p></div>
+<h3 id="truetype-fonts">TrueType Fonts<a class="anchor" href="#truetype-fonts">#</a></h3>
+<p>Any <code>.ttf</code> file can be loaded. The font is fully parsed (cmap, hmtx, glyf, head, hhea, loca, OS/2, and post tables) and embedded in the output PDF as a CIDFont/Type0 object with a ToUnicode CMap. No external tool or C library is needed.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>pdf.<span class="f">loadTTFFont</span>(<span class="s">"font/arial.ttf"</span>, <span class="s">"Arabic"</span>)    <span class="c"># general method</span>
+pdf.<span class="f">loadArabicFont</span>(<span class="s">"font/arial.ttf"</span>, <span class="s">"Arabic"</span>) <span class="c"># alias — identical behaviour</span>
+pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">24</span>)</code></pre></div>
+<p>The second argument is a free-form alias used with <code>setFont</code>. The library ships <code>font/arial.ttf</code> in the samples folder as a ready-to-use example; any other TTF can be substituted.</p>
+<p><strong>Script support matrix:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Script</th><th>Method to use</th><th>Notes</th></tr></thead><tbody><tr><td>Arabic</td><td><code>drawArabicText</code> / <code>drawArabicParagraph</code></td><td>Full support: contextual shaping, RTL layout, word wrap</td></tr><tr><td>Latin extensions (é, ü, ñ …)</td><td><code>drawText</code></td><td>Works — direct codepoint-to-glyph mapping, no shaping needed</td></tr><tr><td>Greek, Cyrillic</td><td><code>drawText</code></td><td>Works — no shaping required</td></tr><tr><td>CJK (Chinese, Japanese, Korean)</td><td><code>drawText</code></td><td>Works — one codepoint maps to one glyph</td></tr><tr><td>Hebrew (basic)</td><td><code>drawText</code></td><td>Glyphs render but no RTL layout support outside the Arabic path</td></tr><tr><td>Devanagari (Hindi), Thai, Khmer, Myanmar</td><td>—</td><td>Not supported — these scripts require a shaping engine not present in the library</td></tr></tbody></table></div>
+<div class="callout note"><span class="t">Note</span><p><strong>In short:</strong> load any TTF and use <code>drawText</code> for scripts that don't need complex shaping. Use the <code>drawArabicText</code> family specifically for Arabic, which is the only script with a full shaping and bidirectional layout pipeline implemented.</p></div>
+<h2 id="arabic-unicode-text">Arabic / Unicode Text<a class="anchor" href="#arabic-unicode-text">#</a></h2>
+<p>PDFLib includes a pure Ring Arabic text engine supporting UTF-8 decoding, contextual letter shaping (isolated/initial/medial/final letter forms), bidi reordering, and right-to-left layout. A TrueType font must be loaded first — see <a href="#truetype-fonts">TrueType Fonts</a> above.</p>
+<h3 id="drawing-arabic-text">Drawing Arabic Text<a class="anchor" href="#drawing-arabic-text">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>drawArabicText(text, x, y)</code></td><td>Draw Arabic text; <strong>x is the right edge</strong> of the text (RTL)</td></tr><tr><td><code>drawArabicTextLeft(text, x, y)</code></td><td>Draw Arabic text with <strong>x as the left edge</strong></td></tr><tr><td><code>drawArabicTextCentered(text, x, y)</code></td><td>Draw Arabic text centered at x</td></tr><tr><td><code>drawArabicTextInCell(text, x, y)</code></td><td>Draw Arabic text in a LTR cell context (left-edge x)</td></tr><tr><td><code>drawArabicParagraph(text, x, y, maxWidth, lineHeight)</code></td><td>RTL word-wrapped paragraph; x is right edge; returns final Y</td></tr><tr><td><code>getArabicTextWidth(text)</code></td><td>Returns rendered width in points for the current font and size</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>pdf.<span class="f">loadArabicFont</span>(<span class="s">"font/arial.ttf"</span>, <span class="s">"Arabic"</span>)
+pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">28</span>)
+pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+
+<span class="c"># x = 523 is the right edge of the text</span>
+pdf.<span class="f">drawArabicText</span>(<span class="s">"مرحبا بالعالم"</span>, <span class="n">523</span>, <span class="n">700</span>)
+
+<span class="c"># RTL paragraph with word wrap, max width 441 pt</span>
+pdf.<span class="f">drawArabicParagraph</span>(<span class="s">"لغة البرمجة رينج هي لغة حديثة وسهلة التعلم"</span>, <span class="n">523</span>, <span class="n">600</span>, <span class="n">441</span>, <span class="n">28</span>)</code></pre></div>
+<h3 id="mixed-arabiclatin-documents">Mixed Arabic/Latin Documents<a class="anchor" href="#mixed-arabiclatin-documents">#</a></h3>
+<p>When an <code>arabicFont</code> option is passed to <code>drawTable</code>, cells are automatically rendered with the correct font and direction based on their content. Arabic segments within a mixed cell are drawn right-to-left; Latin segments are drawn left-to-right.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>pdf.<span class="f">drawTable</span>(data, <span class="n">72</span>, <span class="n">700</span>, [<span class="n">200</span>, <span class="n">268</span>], [
+    :headerBg = <span class="s">"navy"</span>,
+    :headerFg = <span class="s">"white"</span>,
+    :arabicFont = <span class="s">"Arabic"</span>
+])</code></pre></div>
+<h2 id="colors">Colors<a class="anchor" href="#colors">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>pdf.<span class="f">setTextColor</span>(color)
+pdf.<span class="f">setFillColor</span>(color)
+pdf.<span class="f">setStrokeColor</span>(color)</code></pre></div>
+<p>Colors can be specified in three formats:</p>
+<ul><li>Named string: <code>"red"</code>, <code>"navy"</code>, <code>"steelblue"</code>, etc.</li><li>Hex string: <code>"#FF5733"</code> or <code>"FF5733"</code></li><li>RGB array: <code>[255, 87, 51]</code></li></ul>
+<p><strong>Named colors:</strong> black, white, red, green, blue, yellow, orange, purple, pink, gray, grey, navy, teal, maroon, silver, lime, aqua, cyan, fuchsia, olive, brown, coral, crimson, gold, indigo, salmon, steelblue, tomato, darkblue, darkgreen, darkred, lightgray, lightgrey, darkgray, darkgrey</p>
+<h2 id="text-drawing">Text Drawing<a class="anchor" href="#text-drawing">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>pdf.<span class="f">drawText</span>(text, x, y)                          <span class="c"># Left-aligned at (x, y)</span>
+pdf.<span class="f">drawTextCentered</span>(text, x, y)                  <span class="c"># Horizontally centered at x</span>
+pdf.<span class="f">drawTextRight</span>(text, x, y)                     <span class="c"># Right edge at x</span>
+pdf.<span class="f">drawTextAligned</span>(text, x, y, width, align)     <span class="c"># Within a box of given width</span></code></pre></div>
+<p><strong>Alignment constants:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th></tr></thead><tbody><tr><td><code>PDF_ALIGN_LEFT</code></td><td>0</td></tr><tr><td><code>PDF_ALIGN_CENTER</code></td><td>1</td></tr><tr><td><code>PDF_ALIGN_RIGHT</code></td><td>2</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-drawing.html"><small>Next</small>Drawing, tables, images and output</a></div>
+<footer class="site">PDFLib - PDF generation for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

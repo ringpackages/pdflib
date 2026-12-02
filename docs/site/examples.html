@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples · PDFLib</title>
+<meta name="description" content="An invoice, a certificate, an Arabic document and images.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">P</span>PDFLib<small>PDF generation for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html" class="cur">Examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-document.html">Document, pages and text</a>
+<a href="api-drawing.html">Drawing, tables, images and output</a>
+</nav>
+<main>
+<article>
+<h1>Examples</h1><p class="lead">An invoice, a certificate, an Arabic document and images.</p>
+<h2 id="invoice">Invoice<a class="anchor" href="#invoice">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+pdf = <span class="k">new</span> <span class="t">PDFWriter</span>()
+pdf.<span class="f">setTitle</span>(<span class="s">"Invoice #1001"</span>)
+
+pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">28</span>)
+pdf.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+pdf.<span class="f">drawText</span>(<span class="s">"INVOICE"</span>, <span class="n">72</span>, <span class="n">760</span>)
+
+pdf.<span class="f">setFont</span>(PDF_HELVETICA, <span class="n">12</span>)
+pdf.<span class="f">setTextColor</span>(<span class="s">"gray"</span>)
+pdf.<span class="f">drawTextRight</span>(<span class="s">"#INV-1001"</span>, <span class="n">540</span>, <span class="n">760</span>)
+pdf.<span class="f">drawTextRight</span>(<span class="s">"Date: 2025-01-15"</span>, <span class="n">540</span>, <span class="n">740</span>)
+
+items = [
+    [<span class="s">"Description"</span>, <span class="s">"Qty"</span>, <span class="s">"Price"</span>, <span class="s">"Total"</span>],
+    [<span class="s">"Web Design"</span>, <span class="s">"1"</span>, <span class="s">"$2,500"</span>, <span class="s">"$2,500"</span>],
+    [<span class="s">"Hosting (Annual)"</span>, <span class="s">"1"</span>, <span class="s">"$300"</span>, <span class="s">"$300"</span>],
+    [<span class="s">"Domain Name"</span>, <span class="s">"2"</span>, <span class="s">"$15"</span>, <span class="s">"$30"</span>]
+]
+
+pdf.<span class="f">drawTable</span>(items, <span class="n">72</span>, <span class="n">650</span>, [<span class="n">250</span>, <span class="n">60</span>, <span class="n">80</span>, <span class="n">78</span>], [
+    :headerBg = <span class="s">"navy"</span>,
+    :headerFg = <span class="s">"white"</span>
+])
+
+pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">14</span>)
+pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+pdf.<span class="f">drawTextRight</span>(<span class="s">"Total: $2,830.00"</span>, <span class="n">540</span>, <span class="n">540</span>)
+
+pdf.<span class="f">save</span>(<span class="s">"invoice.pdf"</span>)</code></pre></div>
+<h2 id="certificate">Certificate<a class="anchor" href="#certificate">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+pdf = <span class="k">new</span> <span class="t">PDFWriter</span>()
+pdf.<span class="f">setOrientation</span>(PDF_LANDSCAPE)
+
+pdf.<span class="f">setStrokeColor</span>(<span class="s">"gold"</span>)
+pdf.<span class="f">setLineWidth</span>(<span class="n">4</span>)
+pdf.<span class="f">drawRect</span>(<span class="n">30</span>, <span class="n">30</span>, <span class="n">781</span>, <span class="n">531</span>)
+
+pdf.<span class="f">setFont</span>(PDF_TIMES_BOLD, <span class="n">36</span>)
+pdf.<span class="f">setTextColor</span>(<span class="s">"navy"</span>)
+pdf.<span class="f">drawTextCentered</span>(<span class="s">"Certificate of Achievement"</span>, <span class="n">420</span>, <span class="n">460</span>)
+
+pdf.<span class="f">setFont</span>(PDF_TIMES_ITALIC, <span class="n">24</span>)
+pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+pdf.<span class="f">drawTextCentered</span>(<span class="s">"Jane Smith"</span>, <span class="n">420</span>, <span class="n">350</span>)
+
+pdf.<span class="f">setFont</span>(PDF_TIMES, <span class="n">14</span>)
+pdf.<span class="f">drawTextCentered</span>(<span class="s">"For outstanding contributions to the team"</span>, <span class="n">420</span>, <span class="n">300</span>)
+
+pdf.<span class="f">save</span>(<span class="s">"certificate.pdf"</span>)</code></pre></div>
+<h2 id="arabic-document">Arabic Document<a class="anchor" href="#arabic-document">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+pdf = <span class="k">new</span> <span class="t">PDFWriter</span>()
+pdf.<span class="f">setTitle</span>(<span class="s">"Arabic Demo"</span>)
+
+<span class="c"># Load a TrueType font for Arabic rendering</span>
+pdf.<span class="f">loadArabicFont</span>(<span class="s">"font/arial.ttf"</span>, <span class="s">"Arabic"</span>)
+
+<span class="c"># English heading</span>
+pdf.<span class="f">setFont</span>(PDF_HELVETICA_BOLD, <span class="n">16</span>)
+pdf.<span class="f">setTextColor</span>(<span class="s">"black"</span>)
+pdf.<span class="f">drawText</span>(<span class="s">"Bilingual Document"</span>, <span class="n">72</span>, <span class="n">760</span>)
+
+<span class="c"># Arabic heading — x is the right edge</span>
+pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">20</span>)
+pdf.<span class="f">drawArabicText</span>(<span class="s">"وثيقة ثنائية اللغة"</span>, <span class="n">523</span>, <span class="n">760</span>)
+
+<span class="c"># Arabic paragraph with RTL word wrap</span>
+pdf.<span class="f">setFont</span>(<span class="s">"Arabic"</span>, <span class="n">14</span>)
+pdf.<span class="f">drawArabicParagraph</span>(
+    <span class="s">"لغة البرمجة رينج هي لغة حديثة وسهلة التعلم تدعم البرمجة الكائنية"</span>,
+    <span class="n">523</span>, <span class="n">720</span>, <span class="n">440</span>, <span class="n">22</span>
+)
+
+pdf.<span class="f">save</span>(<span class="s">"arabic_demo.pdf"</span>)</code></pre></div>
+<h2 id="images">Images<a class="anchor" href="#images">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pdflib.ring"</span>
+
+pdf = <span class="k">new</span> <span class="t">PDFWriter</span>()
+pdf.<span class="f">setTitle</span>(<span class="s">"Image Gallery"</span>)
+
+<span class="c"># JPEG</span>
+pdf.<span class="f">drawImage</span>(<span class="s">"photo.jpg"</span>, <span class="n">72</span>, <span class="n">560</span>, <span class="n">200</span>, <span class="n">150</span>)
+
+<span class="c"># PNG (transparent backgrounds and all color types supported)</span>
+pdf.<span class="f">drawImage</span>(<span class="s">"logo.png"</span>, <span class="n">300</span>, <span class="n">560</span>, <span class="n">120</span>, <span class="n">120</span>)
+
+<span class="c"># BMP (24-bit)</span>
+pdf.<span class="f">drawImage</span>(<span class="s">"scan.bmp"</span>, <span class="n">72</span>, <span class="n">380</span>, <span class="n">180</span>, <span class="n">140</span>)
+
+pdf.<span class="f">save</span>(<span class="s">"gallery.pdf"</span>)</code></pre></div>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">PDFLib - PDF generation for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
